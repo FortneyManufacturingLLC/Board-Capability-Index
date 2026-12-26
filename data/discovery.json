@@ -274,6 +274,45 @@
         "path": "Ublox F9P/BuckWheat Micro breakout",
         "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/Ublox%20F9P/BuckWheat%20Micro%20breakout"
       }
+    },
+    {
+      "id": "um982-reference",
+      "title": "AgOpenNexus UM982 evaluation-board reference",
+      "kind": "positioning-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "NexusCommons/UM982-Evaluation-Board",
+        "commit": "e97f2071b056385f419c8e12b7e6285a4c6d446d",
+        "path": "manufacturing/J6_pinout.csv",
+        "url": "https://github.com/NexusCommons/UM982-Evaluation-Board/blob/e97f2071b056385f419c8e12b7e6285a4c6d446d/manufacturing/J6_pinout.csv"
+      }
+    },
+    {
+      "id": "universal-carrier",
+      "title": "AgOpenNexus CM4/CM5 universal carrier",
+      "kind": "compute-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "NexusCommons/CM4-CM5-Universal-Carrier",
+        "commit": "d90b30378d24778de04e7251a9bed465a05d7fcb",
+        "path": "matrix/summary.md",
+        "url": "https://github.com/NexusCommons/CM4-CM5-Universal-Carrier/blob/d90b30378d24778de04e7251a9bed465a05d7fcb/matrix/summary.md"
+      }
+    },
+    {
+      "id": "crsf-receiver-bay",
+      "title": "AgOpenNexus CRSF/ELRS receiver bay",
+      "kind": "radio-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "NexusCommons/CRSF-ELRS-Receiver-Bay",
+        "commit": "44784980b5db9812822c95e3943f9e8aeee89c09",
+        "path": "README.md",
+        "url": "https://github.com/NexusCommons/CRSF-ELRS-Receiver-Bay/blob/44784980b5db9812822c95e3943f9e8aeee89c09/README.md"
+      }
     }
   ]
 }

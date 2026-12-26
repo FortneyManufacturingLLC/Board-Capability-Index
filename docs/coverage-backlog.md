@@ -18,7 +18,9 @@ AIO Standard and Micro have byte-identical source pinout images, while their rel
 
 ## Expand the board census
 
-The [source census](../site/census.html) records 21 leads from the two official repository snapshots. Five have partial pin indexes. Sixteen await identity and pin review, including standalone autosteer archives, the Teensy CAN board, older AIO collections, Panda and analog adapters, relay/switch interfaces and machine-module leads. Exact hardware identity and duplicate/archive equivalence remain open.
+The [source census](../site/census.html) records 24 leads from the official AgOpenGPS snapshots and the Nexus Commons hardware projects. Five have partial pin indexes. Nineteen await identity and pin review, including standalone autosteer archives, the Teensy CAN board, older AIO collections, Panda and analog adapters, relay/switch interfaces, machine-module leads and the UM982/carrier/CRSF reference designs. Exact hardware identity and duplicate/archive equivalence remain open.
+
+The [UM982 interface coverage note](um982-interface-coverage.md) begins the next integration pass, retaining J6 contact numbering, connector-population limits and the source's unresolved receiver/protocol labels.
 
 RC12-3 J7 exposes logic-level expander pins and supply rails to external relay electronics. Native PCB nets cross-check the visually reviewed source PDF. Its even-numbered GPA bank runs in reverse order, while the odd-numbered GPB bank runs forward. The two motor-control channels are duplicated across J9 and J5/J4. External driver and relay assemblies determine the field-load envelope.
 

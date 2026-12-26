@@ -1,10 +1,10 @@
 <!-- SPDX-License-Identifier: CC-BY-SA-4.0 -->
 
-# Board Capability Index
+# AgOpenNexus Board Capability Index
 
 Source-backed per-pin capabilities of agricultural controller boards, including autosteer, rate and section control.
 
-The catalog contains five board designs and 139 indexed connector positions. Each record preserves exact revision, source baseline, assembly conditions, alternative modes, shared resources and unresolved limits. A separate [source census](site/census.html) tracks 21 source leads with explicit review states.
+The catalog contains five board designs and 139 indexed connector positions. Each record preserves exact revision, source baseline, assembly conditions, alternative modes, shared resources and unresolved limits. A separate [source census](site/census.html) tracks 24 source leads with explicit review states.
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. It includes searchable records, source-linked pin tables and capability-box pinouts generated with the existing engineering-standards renderer.
 
@@ -33,3 +33,7 @@ Initial records carry source-reviewed or candidate evidence states. Assembly qua
 ## License
 
 Documentation and data use CC-BY-SA-4.0. Tools use GPL-3.0-only. Third-party source designs and manufacturer literature retain their original rights and attribution. Original manufacturer PDFs and source-board images are linked through provenance records.
+
+---
+
+<sub>Supported by FortneyMFG</sub>
