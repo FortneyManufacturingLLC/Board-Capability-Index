@@ -71,8 +71,8 @@
       "id": "teensy-can-v2",
       "title": "Teensy 4.1 CAN Ver2 source",
       "kind": "controller",
-      "review_status": "discovered-unreviewed",
-      "indexed_record_id": null,
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-teensy-triple-can-schematic-v1",
       "source": {
         "repository": "AgOpenGPS-Official/Boards",
         "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
@@ -279,8 +279,8 @@
       "id": "um982-reference",
       "title": "AgOpenNexus UM982 evaluation-board reference",
       "kind": "positioning-interface",
-      "review_status": "discovered-unreviewed",
-      "indexed_record_id": null,
+      "review_status": "indexed-partial",
+      "indexed_record_id": "nexus-um982eb-reference-e97f207",
       "source": {
         "repository": "NexusCommons/UM982-Evaluation-Board",
         "commit": "e97f2071b056385f419c8e12b7e6285a4c6d446d",

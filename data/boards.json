@@ -9134,6 +9134,3039 @@
           "shared_resources": []
         }
       }
+    },
+    {
+      "id": "agopengps-teensy-triple-can-schematic-v1",
+      "title": "AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0",
+      "version": "Schematic REV 1.0, archived as CAN Ver2",
+      "category": "autosteer CAN interface",
+      "schema_version": 1,
+      "evidence_status": "source-reviewed",
+      "scope": "Three numbered two-contact CAN connectors and P6 power input. Switches, USB, Ethernet, IMU and TTL headers await separate indexing.",
+      "source_baseline": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "research_date": "2026-12-26"
+      },
+      "sources": {
+        "schematic": {
+          "repository": "AgOpenGPS-Official/Boards",
+          "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+          "path": "CANBUS/PCB/Schematic_Teensy 4.1 CAN Ver2_2023-02-23.png",
+          "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png",
+          "sha256": "7cd7c442fa1b7b529d914be70254c3d7e15c5a1fc3aa9b9374c304a3fb4597b6"
+        },
+        "firmware": {
+          "path": "CANBUS/CANBUS Firmware/AIO_v4_CANBUS_Firmware/AIO_v4_CANBUS_Firmware.ino",
+          "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+          "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/CANBUS%20Firmware/AIO_v4_CANBUS_Firmware/AIO_v4_CANBUS_Firmware.ino",
+          "sha256": "85fae0398f348d282d74bc0a6ce104ab8cb767dcae8ea8503ca12fc5c6fecfe9"
+        },
+        "can_firmware": {
+          "path": "CANBUS/CANBUS Firmware/AIO_v4_CANBUS_Firmware/CAN_All_Brands.ino",
+          "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+          "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/CANBUS%20Firmware/AIO_v4_CANBUS_Firmware/CAN_All_Brands.ino",
+          "sha256": "bdd97c2183199c3d698dc1e23065b04f99f8ba0c650c56f2fe4fda826297c6ad"
+        }
+      },
+      "capability_groups": [
+        {
+          "id": "can-1",
+          "connector": "P1",
+          "capability": "PI-CAN",
+          "pins": [
+            1,
+            2
+          ],
+          "conditions": "Complete CAN-1 differential pair. Corresponding termination jumper H1 controls the 120 ohm resistor. A shared reference path and system termination plan are required.",
+          "source_ids": [
+            "schematic"
+          ]
+        },
+        {
+          "id": "can-2",
+          "connector": "P2",
+          "capability": "PI-CAN",
+          "pins": [
+            1,
+            2
+          ],
+          "conditions": "Complete CAN-2 differential pair. Corresponding termination jumper H2 controls the 120 ohm resistor. A shared reference path and system termination plan are required.",
+          "source_ids": [
+            "schematic"
+          ]
+        },
+        {
+          "id": "can-3",
+          "connector": "P3",
+          "capability": "PI-CAN",
+          "pins": [
+            1,
+            2
+          ],
+          "conditions": "Complete CAN-3 differential pair. Corresponding termination jumper H3 controls the 120 ohm resistor. A shared reference path and system termination plan are required.",
+          "source_ids": [
+            "schematic"
+          ]
+        }
+      ],
+      "shared_constraints": [
+        {
+          "id": "termination",
+          "detail": "Each bus has its own 120 ohm resistor R1/R2/R3 and jumper H1/H2/H3. Populate/close according to the actual network topology."
+        },
+        {
+          "id": "firmware-target",
+          "detail": "The reviewed firmware is supplied with isAllInOneBoard defined. The source explicitly instructs a different selection for the CommonRail/Tony board. Exact board build, pin aliases and machine integration require review."
+        },
+        {
+          "id": "bus-reference",
+          "detail": "The two-contact bus connectors expose CANH/CANL. Establish the common reference through the qualified harness and power system."
+        },
+        {
+          "id": "identity",
+          "detail": "Archive filename says CAN Ver2 dated 2023-02-23. The actual schematic title block says Teensy 4.1 Triple CAN REV1.0, dated 2021-04-07. This record preserves the exact schematic identity."
+        }
+      ],
+      "coverage_notes": [
+        "The schematic contains three physical CAN transceivers and no indexed direct motor-power output. Actuator supply and driver ratings require their own equipment and assembly records.",
+        "The firmware configures CAN1/K_Bus to 250 kbit/s, or 500 kbit/s for Brand5/FendtOne. CAN2/ISO_Bus and CAN3/V_Bus use 250 kbit/s. Vehicle-specific protocol support and service periods require separate evidence.",
+        "The 40 ms steering-loop constant is software scheduling evidence. End-to-end command/feedback rate, latency and maximum data age require measurement and receiver/protocol evidence."
+      ],
+      "connector": {
+        "id": "P1",
+        "type": "Two-contact CAN-1",
+        "positions": 2,
+        "coverage": "all_numbered_positions_reviewed",
+        "orientation": {
+          "source": "schematic",
+          "status": "physical_view_caption_unresolved",
+          "evidence": "Contact identities follow the numbered source schematic or table. Mating-face versus wire-side orientation requires assembly confirmation."
+        },
+        "pins": [
+          {
+            "pin": 1,
+            "label": "CANH",
+            "diagram_label": "CANH",
+            "schematic_net": "CANH",
+            "direction": "bidirectional",
+            "capabilities": [
+              "PI-CAN-H"
+            ],
+            "fact": "CAN-1 H conductor through MCP2562-E/P U5 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "left schematic block CAN-1, P1, pin 1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 2,
+            "label": "CANL",
+            "diagram_label": "CANL",
+            "schematic_net": "CANL",
+            "direction": "bidirectional",
+            "capabilities": [
+              "PI-CAN-L"
+            ],
+            "fact": "CAN-1 L conductor through MCP2562-E/P U5 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "left schematic block CAN-1, P1, pin 2"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "auxiliary_connectors": [
+        {
+          "id": "P2",
+          "type": "Two-contact CAN-2",
+          "positions": 2,
+          "coverage": "all_numbered_positions_reviewed",
+          "orientation": {
+            "source": "schematic",
+            "status": "physical_view_caption_unresolved",
+            "evidence": "Contact identities follow the numbered source schematic or table. Mating-face versus wire-side orientation requires assembly confirmation."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "CANH",
+              "diagram_label": "CANH",
+              "schematic_net": "CANH",
+              "direction": "bidirectional",
+              "capabilities": [
+                "PI-CAN-H"
+              ],
+              "fact": "CAN-2 H conductor through MCP2562-E/P U6 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "left schematic block CAN-2, P2, pin 1"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "signal_voltage",
+                  "value": null,
+                  "unit": "V",
+                  "kind": "operating_unknown",
+                  "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                }
+              ]
+            },
+            {
+              "pin": 2,
+              "label": "CANL",
+              "diagram_label": "CANL",
+              "schematic_net": "CANL",
+              "direction": "bidirectional",
+              "capabilities": [
+                "PI-CAN-L"
+              ],
+              "fact": "CAN-2 L conductor through MCP2562-E/P U6 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "left schematic block CAN-2, P2, pin 2"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "signal_voltage",
+                  "value": null,
+                  "unit": "V",
+                  "kind": "operating_unknown",
+                  "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P3",
+          "type": "Two-contact CAN-3",
+          "positions": 2,
+          "coverage": "all_numbered_positions_reviewed",
+          "orientation": {
+            "source": "schematic",
+            "status": "physical_view_caption_unresolved",
+            "evidence": "Contact identities follow the numbered source schematic or table. Mating-face versus wire-side orientation requires assembly confirmation."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "CANH",
+              "diagram_label": "CANH",
+              "schematic_net": "CANH",
+              "direction": "bidirectional",
+              "capabilities": [
+                "PI-CAN-H"
+              ],
+              "fact": "CAN-3 H conductor through MCP2562-E/P U7 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "left schematic block CAN-3, P3, pin 1"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "signal_voltage",
+                  "value": null,
+                  "unit": "V",
+                  "kind": "operating_unknown",
+                  "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                }
+              ]
+            },
+            {
+              "pin": 2,
+              "label": "CANL",
+              "diagram_label": "CANL",
+              "schematic_net": "CANL",
+              "direction": "bidirectional",
+              "capabilities": [
+                "PI-CAN-L"
+              ],
+              "fact": "CAN-3 L conductor through MCP2562-E/P U7 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "left schematic block CAN-3, P3, pin 2"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "signal_voltage",
+                  "value": null,
+                  "unit": "V",
+                  "kind": "operating_unknown",
+                  "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "P6",
+          "type": "Two-contact 12 V power input",
+          "positions": 2,
+          "coverage": "all_numbered_positions_reviewed",
+          "orientation": {
+            "source": "schematic",
+            "status": "physical_view_caption_unresolved",
+            "evidence": "Contact identities follow the numbered source schematic or table. Mating-face versus wire-side orientation requires assembly confirmation."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "12V",
+              "diagram_label": "12V",
+              "schematic_net": "12V",
+              "direction": "input",
+              "capabilities": [
+                "PS-POWER-IN"
+              ],
+              "fact": "P6 pin 1 joins the nominal 12 V input power path, input protection and 5 V regulator. F1 marking RRL30-200 is a component identity. Board input-current and transient envelope remain unresolved.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "upper-right power block P6.1, F1, D4/D5 and U4"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "supply_voltage",
+                  "value": 12,
+                  "unit": "V",
+                  "kind": "nominal_input",
+                  "conditions": "12V+GND source label. Permitted operating and transient window is unspecified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "input_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "continuous_unknown",
+                  "conditions": "Whole-board continuous current and peripheral budget are unspecified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                }
+              ]
+            },
+            {
+              "pin": 2,
+              "label": "GND",
+              "diagram_label": "GND",
+              "schematic_net": "GND",
+              "direction": "return",
+              "capabilities": [
+                "PS-RETURN"
+              ],
+              "fact": "Common board power return at P6.2.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "P6.2 and GND power net"
+                }
+              ],
+              "parameters": []
+            }
+          ]
+        }
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-P1.1-PI-CAN-H",
+            "capability": "PI-CAN-H",
+            "endpoint": "P1.1",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "CAN-1 H conductor through MCP2562-E/P U5 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open."
+          },
+          {
+            "id": "offer-P1.2-PI-CAN-L",
+            "capability": "PI-CAN-L",
+            "endpoint": "P1.2",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "CAN-1 L conductor through MCP2562-E/P U5 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open."
+          },
+          {
+            "id": "offer-P2.1-PI-CAN-H",
+            "capability": "PI-CAN-H",
+            "endpoint": "P2.1",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "CAN-2 H conductor through MCP2562-E/P U6 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open."
+          },
+          {
+            "id": "offer-P2.2-PI-CAN-L",
+            "capability": "PI-CAN-L",
+            "endpoint": "P2.2",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "CAN-2 L conductor through MCP2562-E/P U6 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open."
+          },
+          {
+            "id": "offer-P3.1-PI-CAN-H",
+            "capability": "PI-CAN-H",
+            "endpoint": "P3.1",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "CAN-3 H conductor through MCP2562-E/P U7 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open."
+          },
+          {
+            "id": "offer-P3.2-PI-CAN-L",
+            "capability": "PI-CAN-L",
+            "endpoint": "P3.2",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "operating_unknown",
+                "conditions": "Physical CAN bus limits require selected transceiver and installation evidence.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "CAN-3 L conductor through MCP2562-E/P U7 and the corresponding PESD1CAN protection. Bus common-mode limits, loading and assembly qualification remain open."
+          },
+          {
+            "id": "offer-P6.1-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "P6.1",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_input",
+                "conditions": "12V+GND source label. Permitted operating and transient window is unspecified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "continuous_unknown",
+                "conditions": "Whole-board continuous current and peripheral budget are unspecified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "P6 pin 1 joins the nominal 12 V input power path, input protection and 5 V regulator. F1 marking RRL30-200 is a component identity. Board input-current and transient envelope remain unresolved."
+          },
+          {
+            "id": "offer-P6.2-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "P6.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common board power return at P6.2."
+          },
+          {
+            "id": "offer-group-can-1",
+            "capability": "PI-CAN",
+            "endpoint": "P1.group.can-1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P1.1",
+                "P1.2"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Complete CAN-1 differential pair. Corresponding termination jumper H1 controls the 120 ohm resistor. A shared reference path and system termination plan are required."
+          },
+          {
+            "id": "offer-group-can-2",
+            "capability": "PI-CAN",
+            "endpoint": "P2.group.can-2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P2.1",
+                "P2.2"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Complete CAN-2 differential pair. Corresponding termination jumper H2 controls the 120 ohm resistor. A shared reference path and system termination plan are required."
+          },
+          {
+            "id": "offer-group-can-3",
+            "capability": "PI-CAN",
+            "endpoint": "P3.group.can-3",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P3.1",
+                "P3.2"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Complete CAN-3 differential pair. Corresponding termination jumper H3 controls the 120 ohm resistor. A shared reference path and system termination plan are required."
+          },
+          {
+            "id": "firmware-other-brands-can-1",
+            "capability": "PI-CAN",
+            "endpoint": "P1.group.can-1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P1.1",
+                "P1.2"
+              ],
+              "protocol": "CAN"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 250000,
+                "maximum": 250000,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Configured by the selected source firmware. Assembly, compile target and vehicle protocol require qualification.",
+                "source_ids": [
+                  "can_firmware"
+                ]
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "A bus bit rate does not establish complete command or feedback update frequency.",
+                "source_ids": []
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "End-to-end maximum data age is unspecified.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "conditions": "Complete CAN-1 differential pair. Corresponding termination jumper H1 controls the 120 ohm resistor. A shared reference path and system termination plan are required. Firmware CAN1=K_Bus, CAN2=ISO_Bus, CAN3=V_Bus. Brand other than 5."
+          },
+          {
+            "id": "firmware-other-brands-can-2",
+            "capability": "PI-CAN",
+            "endpoint": "P2.group.can-2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P2.1",
+                "P2.2"
+              ],
+              "protocol": "CAN"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 250000,
+                "maximum": 250000,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Configured by the selected source firmware. Assembly, compile target and vehicle protocol require qualification.",
+                "source_ids": [
+                  "can_firmware"
+                ]
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "A bus bit rate does not establish complete command or feedback update frequency.",
+                "source_ids": []
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "End-to-end maximum data age is unspecified.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "conditions": "Complete CAN-2 differential pair. Corresponding termination jumper H2 controls the 120 ohm resistor. A shared reference path and system termination plan are required. Firmware CAN1=K_Bus, CAN2=ISO_Bus, CAN3=V_Bus. Brand other than 5."
+          },
+          {
+            "id": "firmware-other-brands-can-3",
+            "capability": "PI-CAN",
+            "endpoint": "P3.group.can-3",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P3.1",
+                "P3.2"
+              ],
+              "protocol": "CAN"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 250000,
+                "maximum": 250000,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Configured by the selected source firmware. Assembly, compile target and vehicle protocol require qualification.",
+                "source_ids": [
+                  "can_firmware"
+                ]
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "A bus bit rate does not establish complete command or feedback update frequency.",
+                "source_ids": []
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "End-to-end maximum data age is unspecified.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "conditions": "Complete CAN-3 differential pair. Corresponding termination jumper H3 controls the 120 ohm resistor. A shared reference path and system termination plan are required. Firmware CAN1=K_Bus, CAN2=ISO_Bus, CAN3=V_Bus. Brand other than 5."
+          },
+          {
+            "id": "firmware-brand5-can-1",
+            "capability": "PI-CAN",
+            "endpoint": "P1.group.can-1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P1.1",
+                "P1.2"
+              ],
+              "protocol": "CAN"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 500000,
+                "maximum": 500000,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Configured by the selected source firmware. Assembly, compile target and vehicle protocol require qualification.",
+                "source_ids": [
+                  "can_firmware"
+                ]
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "A bus bit rate does not establish complete command or feedback update frequency.",
+                "source_ids": []
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "End-to-end maximum data age is unspecified.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "conditions": "Complete CAN-1 differential pair. Corresponding termination jumper H1 controls the 120 ohm resistor. A shared reference path and system termination plan are required. Firmware CAN1=K_Bus, CAN2=ISO_Bus, CAN3=V_Bus. Brand 5 FendtOne."
+          },
+          {
+            "id": "firmware-brand5-can-2",
+            "capability": "PI-CAN",
+            "endpoint": "P2.group.can-2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P2.1",
+                "P2.2"
+              ],
+              "protocol": "CAN"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 250000,
+                "maximum": 250000,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Configured by the selected source firmware. Assembly, compile target and vehicle protocol require qualification.",
+                "source_ids": [
+                  "can_firmware"
+                ]
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "A bus bit rate does not establish complete command or feedback update frequency.",
+                "source_ids": []
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "End-to-end maximum data age is unspecified.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "conditions": "Complete CAN-2 differential pair. Corresponding termination jumper H2 controls the 120 ohm resistor. A shared reference path and system termination plan are required. Firmware CAN1=K_Bus, CAN2=ISO_Bus, CAN3=V_Bus. Brand 5 FendtOne."
+          },
+          {
+            "id": "firmware-brand5-can-3",
+            "capability": "PI-CAN",
+            "endpoint": "P3.group.can-3",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "P3.1",
+                "P3.2"
+              ],
+              "protocol": "CAN"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": 250000,
+                "maximum": 250000,
+                "unit": "bit/s",
+                "mode": "configurable",
+                "conditions": "Configured by the selected source firmware. Assembly, compile target and vehicle protocol require qualification.",
+                "source_ids": [
+                  "can_firmware"
+                ]
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "A bus bit rate does not establish complete command or feedback update frequency.",
+                "source_ids": []
+              },
+              {
+                "name": "data_age",
+                "minimum": null,
+                "maximum": null,
+                "unit": "ms",
+                "mode": "unknown",
+                "conditions": "End-to-end maximum data age is unspecified.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "conditions": "Complete CAN-3 differential pair. Corresponding termination jumper H3 controls the 120 ohm resistor. A shared reference path and system termination plan are required. Firmware CAN1=K_Bus, CAN2=ISO_Bus, CAN3=V_Bus. Brand 5 FendtOne."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-power-P6.1",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "P6.1",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal_input",
+                "conditions": "12V+GND source label. Permitted operating and transient window is unspecified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "continuous_unknown",
+                "conditions": "Whole-board continuous current and peripheral budget are unspecified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "External supply must satisfy the selected assembly, power path and documented input role. Input current and transient budget require qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "firmware-other-brands",
+            "label": "Source firmware candidate — Brand other than 5",
+            "offer_ids": [
+              "offer-P1.1-PI-CAN-H",
+              "offer-P1.2-PI-CAN-L",
+              "offer-P2.1-PI-CAN-H",
+              "offer-P2.2-PI-CAN-L",
+              "offer-P3.1-PI-CAN-H",
+              "offer-P3.2-PI-CAN-L",
+              "offer-P6.1-PS-POWER-IN",
+              "offer-P6.2-PS-RETURN",
+              "firmware-other-brands-can-1",
+              "firmware-other-brands-can-2",
+              "firmware-other-brands-can-3"
+            ],
+            "request_ids": [
+              "request-power-P6.1"
+            ],
+            "conditions": "Source-configured CAN allocation. Select the CommonRail/Tony compile target, verify schematic/assembly equivalence, transceiver population, termination and exact vehicle protocol before use. Service-rate guarantees remain unknown.",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "evidence_status": "unknown"
+          },
+          {
+            "id": "firmware-brand5",
+            "label": "Source firmware candidate — Brand 5 FendtOne",
+            "offer_ids": [
+              "offer-P1.1-PI-CAN-H",
+              "offer-P1.2-PI-CAN-L",
+              "offer-P2.1-PI-CAN-H",
+              "offer-P2.2-PI-CAN-L",
+              "offer-P3.1-PI-CAN-H",
+              "offer-P3.2-PI-CAN-L",
+              "offer-P6.1-PS-POWER-IN",
+              "offer-P6.2-PS-RETURN",
+              "firmware-brand5-can-1",
+              "firmware-brand5-can-2",
+              "firmware-brand5-can-3"
+            ],
+            "request_ids": [
+              "request-power-P6.1"
+            ],
+            "conditions": "Source-configured CAN allocation. Select the CommonRail/Tony compile target, verify schematic/assembly equivalence, transceiver population, termination and exact vehicle protocol before use. Service-rate guarantees remain unknown.",
+            "source_ids": [
+              "schematic",
+              "firmware",
+              "can_firmware"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "firmware-brand-selection",
+              "profile_ids": [
+                "firmware-other-brands",
+                "firmware-brand5"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
+    },
+    {
+      "id": "nexus-um982eb-reference-e97f207",
+      "title": "AgOpenNexus UM982eb reference reconstruction — J6",
+      "version": "Reference source e97f207",
+      "category": "GNSS reference interface",
+      "schema_version": 1,
+      "evidence_status": "source-reviewed",
+      "scope": "All 28 J6 contacts, with full 2×14 and centered 2×10 physical-population profiles. RF/debug connectors await separate review.",
+      "source_baseline": {
+        "repository": "NexusCommons/UM982-Evaluation-Board",
+        "commit": "e97f2071b056385f419c8e12b7e6285a4c6d446d",
+        "research_date": "2026-12-26"
+      },
+      "sources": {
+        "pinout": {
+          "repository": "NexusCommons/UM982-Evaluation-Board",
+          "commit": "e97f2071b056385f419c8e12b7e6285a4c6d446d",
+          "path": "manufacturing/J6_pinout.csv",
+          "url": "https://github.com/NexusCommons/UM982-Evaluation-Board/blob/e97f2071b056385f419c8e12b7e6285a4c6d446d/manufacturing/J6_pinout.csv",
+          "sha256": "930202b07940d839790cd2308c2c0f8c95f4dae2ee7efa737d6f8043c6d3a5ba"
+        },
+        "netlist": {
+          "repository": "NexusCommons/UM982-Evaluation-Board",
+          "commit": "e97f2071b056385f419c8e12b7e6285a4c6d446d",
+          "path": "manufacturing/netlist_pins.csv",
+          "url": "https://github.com/NexusCommons/UM982-Evaluation-Board/blob/e97f2071b056385f419c8e12b7e6285a4c6d446d/manufacturing/netlist_pins.csv",
+          "sha256": "f73097ae090835404d14dda1ea5811bbcf7097a36097f75c43a7019c85ef7f59"
+        },
+        "manufacturer_manual": {
+          "url": "https://www.unicorecomm.com/assets/upload/file/UM982eb_User_Manual_CH_R1_2.pdf",
+          "sha256": "43143941798c2553aef5fa6d1502beaef80360df4a07b1a9e7966e036d7fc353",
+          "locator": "UM982eb CH R1.2, Table2-1 printed pp4–6, power section3 printedp6, external antenna section3.2 printedp8"
+        }
+      },
+      "capability_groups": [
+        {
+          "id": "uart1",
+          "capability": "PI-UART",
+          "pins": [
+            15,
+            16
+          ],
+          "conditions": "UART1 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review.",
+          "source_ids": [
+            "pinout",
+            "netlist",
+            "manufacturer_manual"
+          ]
+        },
+        {
+          "id": "uart2",
+          "capability": "PI-UART",
+          "pins": [
+            18,
+            19
+          ],
+          "conditions": "UART2 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review.",
+          "source_ids": [
+            "pinout",
+            "netlist",
+            "manufacturer_manual"
+          ]
+        },
+        {
+          "id": "uart3",
+          "capability": "PI-UART",
+          "pins": [
+            13,
+            8
+          ],
+          "conditions": "UART3 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review.",
+          "source_ids": [
+            "pinout",
+            "netlist",
+            "manufacturer_manual"
+          ]
+        }
+      ],
+      "shared_constraints": [
+        {
+          "id": "connector-population",
+          "detail": "Full J6 uses contacts1–28. The centered2×10 population retains original contact identities5–24. Outer contacts1–4/25–28 are absent in that population."
+        },
+        {
+          "id": "antenna-feed-selection",
+          "detail": "LNA_PWR is an input. External feed requires removing R59/R74 and fitting R78 per manufacturer section3.2. Resolve the actual reconstruction population and selected antenna load."
+        },
+        {
+          "id": "firmware-support",
+          "detail": "Manufacturer interface table is a physical allocation with firmware-dependent support. Reserved, SPI and I2C contacts retain SP-UNRESOLVED until exact supported functionality is established."
+        },
+        {
+          "id": "power-boundary",
+          "detail": "Eval-board VIN3.2–5V differs from module VCC. Module-only current excludes the eval-board antenna boost, LEDs and regulator losses. Whole-assembly continuous/startup budget remains open."
+        }
+      ],
+      "coverage_notes": [
+        "Source reconstruction includes a UB482 table-wording column. The UM982eb manufacturer manual resolves several signal labels while installed-module and firmware support remain explicit review items.",
+        "All three UART pairs remain present in the centered2×10 population. Only SPIS_MISO of the full SPI group remains. Both SDA/SCL contacts and RTK/ERR contacts are excluded.",
+        "Baud, GNSS solution frequency, message scheduling, end-to-end latency and data age are separate quantities. Match exact module equipment profiles and validate the carrier power/signal boundary."
+      ],
+      "connector": {
+        "id": "J6",
+        "type": "2×14 2mm host header",
+        "positions": 28,
+        "coverage": "all_numbered_positions_reviewed",
+        "orientation": {
+          "source": "pinout",
+          "status": "physical_view_caption_unresolved",
+          "evidence": "Contact identities follow the numbered source schematic or table. Mating-face versus wire-side orientation requires assembly confirmation."
+        },
+        "pins": [
+          {
+            "pin": 1,
+            "label": "SPIS_MOSI",
+            "diagram_label": "SPIS_MOSI",
+            "schematic_net": "SPIS_MOSI",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SPIS_MOSI, alternative UB482 wording SPI_MOSI. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=1"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin1"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 2,
+            "label": "SPIS_CSN",
+            "diagram_label": "SPIS_CSN",
+            "schematic_net": "SPIS_CSN",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SPIS_CSN, alternative UB482 wording SPI_CS. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=2"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin2"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 3,
+            "label": "SPIS_CLK",
+            "diagram_label": "SPIS_CLK",
+            "schematic_net": "SPIS_CLK",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SPIS_CLK, alternative UB482 wording SPI_CLK. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=3"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin3"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 4,
+            "label": "SPIS_SDRY",
+            "diagram_label": "SPIS_SDRY",
+            "schematic_net": "SPIS_SDRY",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SPIS_SDRY, alternative UB482 wording TPO_MID. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=4"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin4"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 5,
+            "label": "LNA_PWR",
+            "diagram_label": "LNA_PWR",
+            "schematic_net": "LNA_PWR",
+            "direction": "input",
+            "capabilities": [
+              "PS-POWER-IN"
+            ],
+            "fact": "External antenna-feed power input. Manufacturer section3.2 requires removing R59/R74 and fitting R78 to select external LNA_PWR. Source voltage/current and antenna load are unspecified.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=5"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin5"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "external_feed_unknown",
+                "conditions": "Permitted external antenna-feed voltage requires selected antenna and power-path population.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "external_feed_unknown",
+                "conditions": "External antenna-feed current and transient behavior require selected antennas.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 6,
+            "label": "VIN",
+            "diagram_label": "VIN",
+            "schematic_net": "VIN",
+            "direction": "input",
+            "capabilities": [
+              "PS-POWER-IN"
+            ],
+            "fact": "Main VIN input. Manufacturer specifies 3.2–5 V at the eval-board input, feeding the LDO and antenna boost paths. Module supply limits and module-only current describe a different power boundary.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=6"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin6"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  3.2,
+                  5
+                ],
+                "unit": "V",
+                "kind": "published_operating_range",
+                "conditions": "Manufacturer eval-board VIN input window. Verify reconstructed assembly and power-path population.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "continuous_unknown",
+                "conditions": "Eval-board input current includes LDO, boost, indicators and selected antenna loads. Module-only current is insufficient.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 7,
+            "label": "SPIS_MISO",
+            "diagram_label": "SPIS_MISO",
+            "schematic_net": "SPIS_MISO",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SPIS_MISO, alternative UB482 wording SPI_MISO. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=7"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin7"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 8,
+            "label": "RXD3",
+            "diagram_label": "RXD3",
+            "schematic_net": "RXD3",
+            "direction": "input",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "UART3 RXD, LVTTL in manufacturer Table2-1. The table also names CAN RXD multiplexing, subject to firmware support. This contact is a logic signal and needs an external CAN physical-layer transceiver for any supported CAN mode.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=8"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin8"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 9,
+            "label": "RSTN",
+            "diagram_label": "RSTN",
+            "schematic_net": "RSTN",
+            "direction": "input",
+            "capabilities": [
+              "DI-DIGITAL"
+            ],
+            "fact": "Active-low RESET_N input. Manufacturer Table2-1 requires an asserted interval of at least5ms. Selected hardware threshold and release behavior require qualification.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=9"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin9"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "reset_assert_duration",
+                "value": 5,
+                "unit": "ms",
+                "kind": "published_minimum",
+                "conditions": "Active-low assertion minimum in manufacturer Table2-1.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 10,
+            "label": "RSV#12",
+            "diagram_label": "RSV#12",
+            "schematic_net": "RSV#12",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label RSV#12, alternative UB482 wording FRESET_N. Manufacturer Table2-1 marks this contact reserved. Active function remains unresolved.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=10"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin10"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 11,
+            "label": "EVENT",
+            "diagram_label": "EVENT",
+            "schematic_net": "EVENT",
+            "direction": "input",
+            "capabilities": [
+              "DI-PULSE"
+            ],
+            "fact": "EVENT input. Manufacturer Table2-1 describes configurable frequency and polarity. Supported operating timing is unspecified in this interface table.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=11"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin11"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 12,
+            "label": "RSV#29",
+            "diagram_label": "RSV#29",
+            "schematic_net": "RSV#29",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label RSV#29, alternative UB482 wording RSV (SPEED). Manufacturer Table2-1 marks this contact reserved. Active function remains unresolved.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=12"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin12"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 13,
+            "label": "TXD3",
+            "diagram_label": "TXD3",
+            "schematic_net": "TXD3",
+            "direction": "output",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "UART3 TXD, LVTTL. The table also names CAN TXD multiplexing, subject to firmware support and external physical-layer circuitry.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=13"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin13"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 14,
+            "label": "GND",
+            "diagram_label": "GND",
+            "schematic_net": "GND",
+            "direction": "return",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "fact": "Common GND return, consistently identified in the source table and manufacturer interface table.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=14"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin14"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 15,
+            "label": "TXD1",
+            "diagram_label": "TXD1",
+            "schematic_net": "TXD1",
+            "direction": "output",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "UART1 TXD, LVTTL according to manufacturer Table2-1. Baud, messages and service timing require exact receiver firmware/configuration evidence.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=15"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin15"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 16,
+            "label": "RXD1",
+            "diagram_label": "RXD1",
+            "schematic_net": "RXD1",
+            "direction": "input",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "UART1 RXD, LVTTL according to manufacturer Table2-1.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=16"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin16"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 17,
+            "label": "GND",
+            "diagram_label": "GND",
+            "schematic_net": "GND",
+            "direction": "return",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "fact": "Common GND return, consistently identified in the source table and manufacturer interface table.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=17"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin17"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 18,
+            "label": "TXD2",
+            "diagram_label": "TXD2",
+            "schematic_net": "TXD2",
+            "direction": "output",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "UART2 TXD, LVTTL according to manufacturer Table2-1. Baud, messages and service timing require exact receiver firmware/configuration evidence.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=18"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin18"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 19,
+            "label": "RXD2",
+            "diagram_label": "RXD2",
+            "schematic_net": "RXD2",
+            "direction": "input",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "UART2 RXD, LVTTL according to manufacturer Table2-1.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=19"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin19"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 20,
+            "label": "GND",
+            "diagram_label": "GND",
+            "schematic_net": "GND",
+            "direction": "return",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "fact": "Common GND return, consistently identified in the source table and manufacturer interface table.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=20"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin20"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 21,
+            "label": "PVT_STAT",
+            "diagram_label": "PVT_STAT",
+            "schematic_net": "PVT_STAT",
+            "direction": "output",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "PVT status output. Manufacturer Table2-1 describes high when positioning is available and low otherwise.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=21"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin21"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 22,
+            "label": "GND",
+            "diagram_label": "GND",
+            "schematic_net": "GND",
+            "direction": "return",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "fact": "Common GND return, consistently identified in the source table and manufacturer interface table.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=22"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin22"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 23,
+            "label": "PPS1_R",
+            "diagram_label": "PPS1_R",
+            "schematic_net": "PPS1_R",
+            "direction": "output",
+            "capabilities": [
+              "DO-PULSE"
+            ],
+            "fact": "PPS output. Manufacturer Table2-1 describes configurable pulse width and polarity. Timing accuracy and drive limits require exact module/firmware evidence.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=23"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin23"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 24,
+            "label": "RSV#31_R",
+            "diagram_label": "RSV#31_R",
+            "schematic_net": "RSV#31_R",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label RSV#31_R, alternative UB482 wording RSV (FWR). Manufacturer Table2-1 marks this contact reserved. Active function remains unresolved.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=24"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin24"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 25,
+            "label": "RTK_R",
+            "diagram_label": "RTK_R",
+            "schematic_net": "RTK_R",
+            "direction": "output",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "Manufacturer identifies RTK status high for fixed RTK. Reconstruction table has UB482 alternative TPO+ wording. Confirm selected module and firmware.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=25"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin25"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 26,
+            "label": "ERR_R",
+            "diagram_label": "ERR_R",
+            "schematic_net": "ERR_R",
+            "direction": "output",
+            "capabilities": [
+              "IO-LOGIC"
+            ],
+            "fact": "Manufacturer identifies error status high when module self-check fails. Reconstruction table has UB482 alternative TPI+ wording. Confirm selected module and firmware.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=26"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin26"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ]
+          },
+          {
+            "pin": 27,
+            "label": "SDA1_R",
+            "diagram_label": "SDA1_R",
+            "schematic_net": "SDA1_R",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SDA1_R, alternative UB482 wording TPO-. Manufacturer names I2C SDA/SCL and states interface support depends on firmware. Module documentation and the exact installed firmware must establish support before an I2C capability is offered.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=27"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin27"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 28,
+            "label": "SCL1_R",
+            "diagram_label": "SCL1_R",
+            "schematic_net": "SCL1_R",
+            "direction": "unknown",
+            "capabilities": [
+              "SP-UNRESOLVED"
+            ],
+            "fact": "Source contact label SCL1_R, alternative UB482 wording TPI-. Manufacturer names I2C SDA/SCL and states interface support depends on firmware. Module documentation and the exact installed firmware must establish support before an I2C capability is offered.",
+            "evidence": [
+              {
+                "source": "pinout",
+                "locator": "J6_pin=28"
+              },
+              {
+                "source": "netlist",
+                "locator": "J6 pin28"
+              },
+              {
+                "source": "manufacturer_manual",
+                "locator": "Table2-1 printed pp4–6"
+              }
+            ],
+            "parameters": []
+          }
+        ]
+      },
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-J6.1-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.1",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SPIS_MOSI, alternative UB482 wording SPI_MOSI. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation."
+          },
+          {
+            "id": "offer-J6.2-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SPIS_CSN, alternative UB482 wording SPI_CS. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation."
+          },
+          {
+            "id": "offer-J6.3-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SPIS_CLK, alternative UB482 wording SPI_CLK. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation."
+          },
+          {
+            "id": "offer-J6.4-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SPIS_SDRY, alternative UB482 wording TPO_MID. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation."
+          },
+          {
+            "id": "offer-J6.5-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J6.5",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "external_feed_unknown",
+                "conditions": "Permitted external antenna-feed voltage requires selected antenna and power-path population.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "external_feed_unknown",
+                "conditions": "External antenna-feed current and transient behavior require selected antennas.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "External antenna-feed power input. Manufacturer section3.2 requires removing R59/R74 and fitting R78 to select external LNA_PWR. Source voltage/current and antenna load are unspecified."
+          },
+          {
+            "id": "offer-J6.6-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J6.6",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  3.2,
+                  5
+                ],
+                "unit": "V",
+                "kind": "published_operating_range",
+                "conditions": "Manufacturer eval-board VIN input window. Verify reconstructed assembly and power-path population.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "continuous_unknown",
+                "conditions": "Eval-board input current includes LDO, boost, indicators and selected antenna loads. Module-only current is insufficient.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Main VIN input. Manufacturer specifies 3.2–5 V at the eval-board input, feeding the LDO and antenna boost paths. Module supply limits and module-only current describe a different power boundary."
+          },
+          {
+            "id": "offer-J6.7-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.7",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SPIS_MISO, alternative UB482 wording SPI_MISO. Manufacturer names a slave-SPI signal. Exact supported firmware and enabled interface remain unresolved. This record preserves the physical signal allocation."
+          },
+          {
+            "id": "offer-J6.8-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.8",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART3 RXD, LVTTL in manufacturer Table2-1. The table also names CAN RXD multiplexing, subject to firmware support. This contact is a logic signal and needs an external CAN physical-layer transceiver for any supported CAN mode."
+          },
+          {
+            "id": "offer-J6.9-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J6.9",
+            "parameters": [
+              {
+                "name": "reset_assert_duration",
+                "value": 5,
+                "unit": "ms",
+                "kind": "published_minimum",
+                "conditions": "Active-low assertion minimum in manufacturer Table2-1.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Active-low RESET_N input. Manufacturer Table2-1 requires an asserted interval of at least5ms. Selected hardware threshold and release behavior require qualification."
+          },
+          {
+            "id": "offer-J6.10-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label RSV#12, alternative UB482 wording FRESET_N. Manufacturer Table2-1 marks this contact reserved. Active function remains unresolved."
+          },
+          {
+            "id": "offer-J6.11-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J6.11",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "EVENT input. Manufacturer Table2-1 describes configurable frequency and polarity. Supported operating timing is unspecified in this interface table."
+          },
+          {
+            "id": "offer-J6.12-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.12",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label RSV#29, alternative UB482 wording RSV (SPEED). Manufacturer Table2-1 marks this contact reserved. Active function remains unresolved."
+          },
+          {
+            "id": "offer-J6.13-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.13",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART3 TXD, LVTTL. The table also names CAN TXD multiplexing, subject to firmware support and external physical-layer circuitry."
+          },
+          {
+            "id": "offer-J6.14-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.14",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Common GND return, consistently identified in the source table and manufacturer interface table."
+          },
+          {
+            "id": "offer-J6.15-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.15",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART1 TXD, LVTTL according to manufacturer Table2-1. Baud, messages and service timing require exact receiver firmware/configuration evidence."
+          },
+          {
+            "id": "offer-J6.16-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.16",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART1 RXD, LVTTL according to manufacturer Table2-1."
+          },
+          {
+            "id": "offer-J6.17-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.17",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Common GND return, consistently identified in the source table and manufacturer interface table."
+          },
+          {
+            "id": "offer-J6.18-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.18",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART2 TXD, LVTTL according to manufacturer Table2-1. Baud, messages and service timing require exact receiver firmware/configuration evidence."
+          },
+          {
+            "id": "offer-J6.19-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.19",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART2 RXD, LVTTL according to manufacturer Table2-1."
+          },
+          {
+            "id": "offer-J6.20-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.20",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Common GND return, consistently identified in the source table and manufacturer interface table."
+          },
+          {
+            "id": "offer-J6.21-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.21",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "PVT status output. Manufacturer Table2-1 describes high when positioning is available and low otherwise."
+          },
+          {
+            "id": "offer-J6.22-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Common GND return, consistently identified in the source table and manufacturer interface table."
+          },
+          {
+            "id": "offer-J6.23-DO-PULSE",
+            "capability": "DO-PULSE",
+            "endpoint": "J6.23",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "PPS output. Manufacturer Table2-1 describes configurable pulse width and polarity. Timing accuracy and drive limits require exact module/firmware evidence."
+          },
+          {
+            "id": "offer-J6.24-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.24",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label RSV#31_R, alternative UB482 wording RSV (FWR). Manufacturer Table2-1 marks this contact reserved. Active function remains unresolved."
+          },
+          {
+            "id": "offer-J6.25-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.25",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Manufacturer identifies RTK status high for fixed RTK. Reconstruction table has UB482 alternative TPO+ wording. Confirm selected module and firmware."
+          },
+          {
+            "id": "offer-J6.26-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J6.26",
+            "parameters": [
+              {
+                "name": "signal_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "thresholds_unknown",
+                "conditions": "Interface table names LVTTL or signal function. Numeric thresholds/drive limits require selected module evidence.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Manufacturer identifies error status high when module self-check fails. Reconstruction table has UB482 alternative TPI+ wording. Confirm selected module and firmware."
+          },
+          {
+            "id": "offer-J6.27-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.27",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SDA1_R, alternative UB482 wording TPO-. Manufacturer names I2C SDA/SCL and states interface support depends on firmware. Module documentation and the exact installed firmware must establish support before an I2C capability is offered."
+          },
+          {
+            "id": "offer-J6.28-SP-UNRESOLVED",
+            "capability": "SP-UNRESOLVED",
+            "endpoint": "J6.28",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "Source contact label SCL1_R, alternative UB482 wording TPI-. Manufacturer names I2C SDA/SCL and states interface support depends on firmware. Module documentation and the exact installed firmware must establish support before an I2C capability is offered."
+          },
+          {
+            "id": "offer-group-uart1",
+            "capability": "PI-UART",
+            "endpoint": "J6.group.uart1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J6.15",
+                "J6.16"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART1 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review."
+          },
+          {
+            "id": "offer-group-uart2",
+            "capability": "PI-UART",
+            "endpoint": "J6.group.uart2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J6.18",
+                "J6.19"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART2 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review."
+          },
+          {
+            "id": "offer-group-uart3",
+            "capability": "PI-UART",
+            "endpoint": "J6.group.uart3",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J6.13",
+                "J6.8"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART3 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review."
+          },
+          {
+            "id": "offer-group-uart1-protocol",
+            "capability": "PI-UART",
+            "endpoint": "J6.group.uart1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J6.15",
+                "J6.16"
+              ],
+              "protocol": "UART",
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Exact receiver firmware and configured baud are unspecified in the reviewed connector scope.",
+                "source_ids": []
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Message/service update rate requires equipment and firmware evidence.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART1 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review."
+          },
+          {
+            "id": "offer-group-uart2-protocol",
+            "capability": "PI-UART",
+            "endpoint": "J6.group.uart2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J6.18",
+                "J6.19"
+              ],
+              "protocol": "UART",
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Exact receiver firmware and configured baud are unspecified in the reviewed connector scope.",
+                "source_ids": []
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Message/service update rate requires equipment and firmware evidence.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART2 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review."
+          },
+          {
+            "id": "offer-group-uart3-protocol",
+            "capability": "PI-UART",
+            "endpoint": "J6.group.uart3",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J6.13",
+                "J6.8"
+              ],
+              "protocol": "UART",
+              "transport": "uart",
+              "signal_level": "LVTTL"
+            },
+            "metrics": [
+              {
+                "name": "bit_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "bit/s",
+                "mode": "unknown",
+                "conditions": "Exact receiver firmware and configured baud are unspecified in the reviewed connector scope.",
+                "source_ids": []
+              },
+              {
+                "name": "update_rate",
+                "minimum": null,
+                "maximum": null,
+                "unit": "Hz",
+                "mode": "unknown",
+                "conditions": "Message/service update rate requires equipment and firmware evidence.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "UART3 complete LVTTL TX/RX pair. Add a qualified common return and compatible peer. Receiver firmware, configured baud, messages and service performance require evidence. UART3 alternate multiplexing requires separate review."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-power-J6.5",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J6.5",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": null,
+                "unit": "V",
+                "kind": "external_feed_unknown",
+                "conditions": "Permitted external antenna-feed voltage requires selected antenna and power-path population.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "external_feed_unknown",
+                "conditions": "External antenna-feed current and transient behavior require selected antennas.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "External supply must satisfy the selected assembly, power path and documented input role. Input current and transient budget require qualification."
+          },
+          {
+            "id": "request-power-J6.6",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J6.6",
+            "parameters": [
+              {
+                "name": "supply_voltage",
+                "value": [
+                  3.2,
+                  5
+                ],
+                "unit": "V",
+                "kind": "published_operating_range",
+                "conditions": "Manufacturer eval-board VIN input window. Verify reconstructed assembly and power-path population.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              },
+              {
+                "name": "input_current",
+                "value": null,
+                "unit": "A",
+                "kind": "continuous_unknown",
+                "conditions": "Eval-board input current includes LDO, boost, indicators and selected antenna loads. Module-only current is insufficient.",
+                "source_ids": [
+                  "manufacturer_manual"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "conditions": "External supply must satisfy the selected assembly, power path and documented input role. Input current and transient budget require qualification."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "full-2x14",
+            "label": "Full J6 2×14",
+            "offer_ids": [
+              "offer-J6.1-SP-UNRESOLVED",
+              "offer-J6.2-SP-UNRESOLVED",
+              "offer-J6.3-SP-UNRESOLVED",
+              "offer-J6.4-SP-UNRESOLVED",
+              "offer-J6.5-PS-POWER-IN",
+              "offer-J6.6-PS-POWER-IN",
+              "offer-J6.7-SP-UNRESOLVED",
+              "offer-J6.8-IO-LOGIC",
+              "offer-J6.9-DI-DIGITAL",
+              "offer-J6.10-SP-UNRESOLVED",
+              "offer-J6.11-DI-PULSE",
+              "offer-J6.12-SP-UNRESOLVED",
+              "offer-J6.13-IO-LOGIC",
+              "offer-J6.14-PS-RETURN",
+              "offer-J6.15-IO-LOGIC",
+              "offer-J6.16-IO-LOGIC",
+              "offer-J6.17-PS-RETURN",
+              "offer-J6.18-IO-LOGIC",
+              "offer-J6.19-IO-LOGIC",
+              "offer-J6.20-PS-RETURN",
+              "offer-J6.21-IO-LOGIC",
+              "offer-J6.22-PS-RETURN",
+              "offer-J6.23-DO-PULSE",
+              "offer-J6.24-SP-UNRESOLVED",
+              "offer-J6.25-IO-LOGIC",
+              "offer-J6.26-IO-LOGIC",
+              "offer-J6.27-SP-UNRESOLVED",
+              "offer-J6.28-SP-UNRESOLVED",
+              "offer-group-uart1-protocol",
+              "offer-group-uart2-protocol",
+              "offer-group-uart3-protocol"
+            ],
+            "request_ids": [
+              "request-power-J6.5",
+              "request-power-J6.6"
+            ],
+            "conditions": "Physical connector population with stable original numbering. Select actual assembly, antenna-feed source and receiver firmware. Unresolved contacts remain reserved for review. Electrical and service-rate qualification remains open.",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "evidence_status": "unknown"
+          },
+          {
+            "id": "center-2x10",
+            "label": "Centered J6 2×10",
+            "offer_ids": [
+              "offer-J6.5-PS-POWER-IN",
+              "offer-J6.6-PS-POWER-IN",
+              "offer-J6.7-SP-UNRESOLVED",
+              "offer-J6.8-IO-LOGIC",
+              "offer-J6.9-DI-DIGITAL",
+              "offer-J6.10-SP-UNRESOLVED",
+              "offer-J6.11-DI-PULSE",
+              "offer-J6.12-SP-UNRESOLVED",
+              "offer-J6.13-IO-LOGIC",
+              "offer-J6.14-PS-RETURN",
+              "offer-J6.15-IO-LOGIC",
+              "offer-J6.16-IO-LOGIC",
+              "offer-J6.17-PS-RETURN",
+              "offer-J6.18-IO-LOGIC",
+              "offer-J6.19-IO-LOGIC",
+              "offer-J6.20-PS-RETURN",
+              "offer-J6.21-IO-LOGIC",
+              "offer-J6.22-PS-RETURN",
+              "offer-J6.23-DO-PULSE",
+              "offer-J6.24-SP-UNRESOLVED",
+              "offer-group-uart1-protocol",
+              "offer-group-uart2-protocol",
+              "offer-group-uart3-protocol"
+            ],
+            "request_ids": [
+              "request-power-J6.5",
+              "request-power-J6.6"
+            ],
+            "conditions": "Physical connector population with stable original numbering. Select actual assembly, antenna-feed source and receiver firmware. Unresolved contacts remain reserved for review. Electrical and service-rate qualification remains open.",
+            "source_ids": [
+              "pinout",
+              "netlist",
+              "manufacturer_manual"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "j6-physical-population",
+              "profile_ids": [
+                "full-2x14",
+                "center-2x10"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
     }
   ],
   "contracts_schema_version": 1

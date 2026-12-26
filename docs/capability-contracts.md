@@ -10,7 +10,7 @@ Edit definitions and behavior in Capability Contracts, commit and review that so
 
 ```powershell
 git clone --branch codex/initial-contracts https://github.com/NexusCommons/Capability-Contracts ../Capability-Contracts
-python tools/sync_contracts.py --source ../Capability-Contracts --commit 945ac6b294898c7440053e98b2691c8c35ccd146
+python tools/sync_contracts.py --source ../Capability-Contracts --commit 90750fc7126af9bcb2dc3758ef9ec8ea19b324fa
 ```
 
 The synchronization command reads committed Git blobs, so local uncommitted source edits cannot enter the pinned bundle. Commit the resulting snapshot, lock and regenerated site together. Existing registry IDs retain their meanings.

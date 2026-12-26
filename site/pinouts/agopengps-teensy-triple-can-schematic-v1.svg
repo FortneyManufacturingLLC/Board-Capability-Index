@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1380.0" viewBox="0 0 1800 1380.0"><title>AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0</title><svg width="1800" height="345" viewBox="0 0 1800 345" role="img" aria-label="AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P1" y="0.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="345" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P1</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-1</text>
+<g>
+<title>Pin 1 - CANH (P1)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">CANH</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 1 - CANH (P1) | PI-CAN-H@P1.1 - CAN high conductor | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="52.0" y="247.0" width="129.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="116.8" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">CAN high conductor</text>
+<text x="116.8" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 2-2</text>
+<g>
+<title>Pin 2 - CANL (P1)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">CANL</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 2 - CANL (P1) | PI-CAN-L@P1.2 - CAN low conductor | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="926.0" y="247.0" width="123.4" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="987.7" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">CAN low conductor</text>
+<text x="987.7" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg><svg width="1800" height="345" viewBox="0 0 1800 345" role="img" aria-label="AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P2" y="345.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="345" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P2</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-1</text>
+<g>
+<title>Pin 1 - CANH (P2)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">CANH</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 1 - CANH (P2) | PI-CAN-H@P2.1 - CAN high conductor | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="52.0" y="247.0" width="129.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="116.8" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">CAN high conductor</text>
+<text x="116.8" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 2-2</text>
+<g>
+<title>Pin 2 - CANL (P2)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">CANL</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 2 - CANL (P2) | PI-CAN-L@P2.2 - CAN low conductor | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="926.0" y="247.0" width="123.4" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="987.7" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">CAN low conductor</text>
+<text x="987.7" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg><svg width="1800" height="345" viewBox="0 0 1800 345" role="img" aria-label="AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P3" y="690.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="345" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P3</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-1</text>
+<g>
+<title>Pin 1 - CANH (P3)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">CANH</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 1 - CANH (P3) | PI-CAN-H@P3.1 - CAN high conductor | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="52.0" y="247.0" width="129.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="116.8" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">CAN high conductor</text>
+<text x="116.8" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 2-2</text>
+<g>
+<title>Pin 2 - CANL (P3)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">CANL</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 2 - CANL (P3) | PI-CAN-L@P3.2 - CAN low conductor | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="926.0" y="247.0" width="123.4" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="987.7" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">CAN low conductor</text>
+<text x="987.7" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg><svg width="1800" height="345" viewBox="0 0 1800 345" role="img" aria-label="AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P6" y="1035.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="345" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">AgOpenGPS Teensy 4.1 Triple CAN — schematic REV 1.0 — P6</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-1</text>
+<g>
+<title>Pin 1 - 12V (P6)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">12V</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 1 - 12V (P6) | PS-POWER-IN@P6.1 - Power input | class: power | rating: 12 V nominal_input | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="52.0" y="247.0" width="113.4" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="108.7" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Power input</text>
+<text x="108.7" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">12 V nominal_input</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 2-2</text>
+<g>
+<title>Pin 2 - GND (P6)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">GND</text>
+<a href="https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png" target="_blank">
+<g>
+<title>Pin 2 - GND (P6) | PS-RETURN@P6.2 - Common power return | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png</title>
+<rect x="926.0" y="247.0" width="135.8" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="993.9" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Common power return</text>
+<text x="993.9" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg></svg>

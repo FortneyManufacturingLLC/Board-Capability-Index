@@ -116,6 +116,39 @@ class BoardConnectorTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Invalid discovery reference'):
             catalog.validate_discovery(discovery, self.records)
 
+    def test_um982_center_population_keeps_original_contact_numbers(self):
+        board = next(record for record in self.records if record['id'] == 'nexus-um982eb-reference-e97f207')
+        contract = board['capability_contract']
+        selected = next(profile for profile in contract['operating_profiles'] if profile['id'] == 'center-2x10')
+        offers = [offer for offer in contract['offers'] if offer['id'] in selected['offer_ids']]
+        contacts = {int(offer['endpoint'].split('.')[1]) for offer in offers if '.group.' not in offer['endpoint']}
+        self.assertEqual(contacts, set(range(5, 25)))
+        uart_groups = [offer for offer in offers if offer['capability'] == 'PI-UART']
+        self.assertEqual(len(uart_groups), 3)
+        for group in uart_groups:
+            self.assertTrue(all(5 <= int(member.split('.')[1]) <= 24 for member in group['attributes']['member_contacts']))
+        result = catalog.CONTRACTS.validate_selection(contract, ['center-2x10', 'full-2x14'])
+        self.assertEqual(result['status'], 'invalid')
+
+    def test_um982_antenna_feed_is_an_input_and_reserved_contacts_stay_unresolved(self):
+        board = next(record for record in self.records if record['id'] == 'nexus-um982eb-reference-e97f207')
+        pins = {pin['pin']: pin for pin in board['connector']['pins']}
+        self.assertEqual(pins[5]['capabilities'], ['PS-POWER-IN'])
+        self.assertEqual(pins[6]['parameters'][0]['value'], [3.2, 5])
+        for number in [1, 2, 3, 4, 7, 10, 12, 24, 27, 28]:
+            self.assertEqual(pins[number]['capabilities'], ['SP-UNRESOLVED'])
+
+    def test_triple_can_brand_profiles_preserve_distinct_bus_rates(self):
+        board = next(record for record in self.records if record['id'] == 'agopengps-teensy-triple-can-schematic-v1')
+        contract = board['capability_contract']
+        for profile_id, expected in [('firmware-other-brands', [250000, 250000, 250000]), ('firmware-brand5', [500000, 250000, 250000])]:
+            selected = next(profile for profile in contract['operating_profiles'] if profile['id'] == profile_id)
+            offers = [offer for offer in contract['offers'] if offer['id'] in selected['offer_ids'] and offer['capability'] == 'PI-CAN']
+            self.assertEqual([offer['metrics'][0]['minimum'] for offer in offers], expected)
+            self.assertTrue(all(offer['metrics'][1]['mode'] == 'unknown' for offer in offers))
+        result = catalog.CONTRACTS.validate_selection(contract, ['firmware-other-brands', 'firmware-brand5'])
+        self.assertEqual(result['status'], 'invalid')
+
 
 if __name__ == '__main__':
     unittest.main()

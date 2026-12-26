@@ -4,7 +4,9 @@
 
 Source-backed per-pin capabilities of agricultural controller boards, including autosteer, rate and section control.
 
-The catalog contains five board designs and 139 indexed connector positions. Each record preserves exact revision, source baseline, assembly conditions, alternative modes, shared resources and unresolved limits. A separate [source census](site/census.html) tracks 24 source leads with explicit review states.
+The catalog contains seven board designs, 14 connectors and 175 indexed connector positions. Each record preserves exact revision, source baseline, assembly conditions, alternative modes, shared resources and unresolved limits. A separate [source census](site/census.html) tracks 24 source leads with explicit review states.
+
+The current expansion adds the Teensy Triple CAN schematic and all 28 UM982eb J6 contacts. [Transport and power coverage observations](docs/transport-and-power-coverage.md) distinguish configured bus rates, receiver service rates and assembly power boundaries for UFC selection.
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. It includes searchable records, source-linked pin tables and capability-box pinouts generated with the existing engineering-standards renderer.
 

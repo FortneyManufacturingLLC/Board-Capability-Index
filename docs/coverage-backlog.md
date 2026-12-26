@@ -1,6 +1,6 @@
 # Initial coverage and next research
 
-The catalog indexes five designs and 139 connector positions. Four main 23-position field connectors contribute 92 positions. RC12-3 contributes 47 positions across five connectors.
+The catalog indexes seven designs and 175 connector positions across 14 connectors. Four main 23-position field connectors contribute 92 positions. RC12-3 contributes 47 positions across five connectors. The Triple CAN schematic contributes eight positions across four connectors, and the UM982eb reference adds all 28 J6 contacts.
 
 | Design | Source baseline | Reviewed scope |
 | --- | --- | --- |
@@ -9,6 +9,8 @@ The catalog indexes five designs and 139 connector positions. Four main 23-posit
 | RC11-2 | AgOpenGPS-Official/Rate_Control `4c3933daf50ff783478453acdddedc1778007b5d` | J12 AMPSEAL |
 | RC15 | Same commit | J2 AMPSEAL, both published section modes |
 | RC12-3 | Same commit | J6 field14, J7 relay-logic20, J9 motor-control5, J5/J4 motor-control4 each |
+| Teensy 4.1 Triple CAN schematic REV1.0 | Official Boards commit above, filename CAN Ver2 | P1/P2/P3 differential pairs and P6 power input |
+| UM982eb reference reconstruction | NexusCommons/UM982-Evaluation-Board `e97f2071b056385f419c8e12b7e6285a4c6d446d` plus Unicore UM982eb CH R1.2 | J6 full28 and centered20-contact population |
 
 Connector mating-face versus wire-side captions remain unresolved. The UI therefore presents numerical pin order. Pin orientation must be confirmed before producing wiring harness instructions.
 
@@ -18,7 +20,7 @@ AIO Standard and Micro have byte-identical source pinout images, while their rel
 
 ## Expand the board census
 
-The [source census](../site/census.html) records 24 leads from the official AgOpenGPS snapshots and the Nexus Commons hardware projects. Five have partial pin indexes. Nineteen await identity and pin review, including standalone autosteer archives, the Teensy CAN board, older AIO collections, Panda and analog adapters, relay/switch interfaces, machine-module leads and the UM982/carrier/CRSF reference designs. Exact hardware identity and duplicate/archive equivalence remain open.
+The [source census](../site/census.html) records 24 leads from the official AgOpenGPS snapshots and the Nexus Commons hardware projects. Seven have partial pin indexes. Seventeen await identity and pin review, including standalone autosteer archives, older AIO collections, Panda and analog adapters, relay/switch interfaces, machine-module leads and the carrier/CRSF reference designs. Exact hardware identity and duplicate/archive equivalence remain open.
 
 The [UM982 interface coverage note](um982-interface-coverage.md) begins the next integration pass, retaining J6 contact numbering, connector-population limits and the source's unresolved receiver/protocol labels.
 
