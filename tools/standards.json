@@ -1,0 +1,5 @@
+{
+  "repository": "https://github.com/FortneyManufacturingLLC/engineering-standards",
+  "commit": "fc4b09088cfddfeaf1175a99adefa9a0dd2ecce2",
+  "renderer": "scripts/render_pinout.py"
+}
