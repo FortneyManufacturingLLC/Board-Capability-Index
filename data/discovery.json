@@ -1,0 +1,279 @@
+{
+  "schema_version": 1,
+  "scope": "Source-backed discovery census in the two named official repository snapshots. Exact hardware identity, duplicate/archive equivalence and unreviewed pins remain open.",
+  "records": [
+    {
+      "id": "aio-standard-45",
+      "title": "AIO v4.5 Standard",
+      "kind": "controller",
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-aio-v4.5-standard",
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO Standard v4/PCB Build/AIO v4.5 Std",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20Standard%20v4/PCB%20Build/AIO%20v4.5%20Std"
+      }
+    },
+    {
+      "id": "aio-micro-45",
+      "title": "AIO v4.5 Micro",
+      "kind": "controller",
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-aio-v4.5-micro",
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO Micro v4/PCB Build/AIO v4.5 Micro",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20Micro%20v4/PCB%20Build/AIO%20v4.5%20Micro"
+      }
+    },
+    {
+      "id": "rc11-2",
+      "title": "Teensy RC11-2",
+      "kind": "controller",
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-rate-rc11-2",
+      "source": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "path": "Teensy/RC11-2",
+        "url": "https://github.com/AgOpenGPS-Official/Rate_Control/tree/4c3933daf50ff783478453acdddedc1778007b5d/Teensy/RC11-2"
+      }
+    },
+    {
+      "id": "rc12-3",
+      "title": "Nano RC12-3",
+      "kind": "controller",
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-rate-rc12-3",
+      "source": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "path": "Nano/RC12-3",
+        "url": "https://github.com/AgOpenGPS-Official/Rate_Control/tree/4c3933daf50ff783478453acdddedc1778007b5d/Nano/RC12-3"
+      }
+    },
+    {
+      "id": "rc15",
+      "title": "ESP32 RC15",
+      "kind": "controller",
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-rate-rc15",
+      "source": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "path": "ESP32/RC15",
+        "url": "https://github.com/AgOpenGPS-Official/Rate_Control/tree/4c3933daf50ff783478453acdddedc1778007b5d/ESP32/RC15"
+      }
+    },
+    {
+      "id": "teensy-can-v2",
+      "title": "Teensy 4.1 CAN Ver2 source",
+      "kind": "controller",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "CANBUS/PCB/Schematic_Teensy 4.1 CAN Ver2_2023-02-23.png",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/CANBUS/PCB/Schematic_Teensy%204.1%20CAN%20Ver2_2023-02-23.png"
+      }
+    },
+    {
+      "id": "autosteer-pcb-v2",
+      "title": "Original AutoSteer PCB v2 archive",
+      "kind": "controller",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "Misc/PCB/AutoSteerPCBv2_Original.zip",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/Misc/PCB/AutoSteerPCBv2_Original.zip"
+      }
+    },
+    {
+      "id": "kaupoi-v41",
+      "title": "KaupoiMOD PCB v4.1 archive",
+      "kind": "controller",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "Misc/PCB/KaupoiMOD_PCB_v4_1.zip",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/Misc/PCB/KaupoiMOD_PCB_v4_1.zip"
+      }
+    },
+    {
+      "id": "aio-micro-v25-collection",
+      "title": "AIO Micro AMP archive in v2.5 collection",
+      "kind": "controller",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO v2.5/Board/All-in-One-MICRO_AMP",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20v2.5/Board/All-in-One-MICRO_AMP"
+      }
+    },
+    {
+      "id": "aio-standard-v25-collection",
+      "title": "AIO Standard AMP archive in v2.5 collection",
+      "kind": "controller",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO v2.5/Board/All-in-One-Std_AMP",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20v2.5/Board/All-in-One-Std_AMP"
+      }
+    },
+    {
+      "id": "motor-board-v3",
+      "title": "Steer Motor Board archive",
+      "kind": "motor-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO v2.5/Board/Steer Motor Board",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20v2.5/Board/Steer%20Motor%20Board"
+      }
+    },
+    {
+      "id": "panda-current-collection",
+      "title": "Panda Board source collection",
+      "kind": "positioning-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/Panda_Board",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/Panda_Board"
+      }
+    },
+    {
+      "id": "panda-v25-collection",
+      "title": "Panda Board archive in v2.5 collection",
+      "kind": "positioning-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO v2.5/Board/Panda_Board",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20v2.5/Board/Panda_Board"
+      }
+    },
+    {
+      "id": "ads-mcp-v03",
+      "title": "ADS-MCP adapter v0.3",
+      "kind": "analog-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "TeensyModules/AIO Standard v4/PCB Build/ADS-MCP adapter for AIO v4/v0.3",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/TeensyModules/AIO%20Standard%20v4/PCB%20Build/ADS-MCP%20adapter%20for%20AIO%20v4/v0.3"
+      }
+    },
+    {
+      "id": "relay-driver5",
+      "title": "RelayDriver5",
+      "kind": "relay-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "path": "RelayDriver5",
+        "url": "https://github.com/AgOpenGPS-Official/Rate_Control/tree/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5"
+      }
+    },
+    {
+      "id": "switchbox2",
+      "title": "SwitchBox2",
+      "kind": "switch-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "path": "SwitchBox/SwitchBox2",
+        "url": "https://github.com/AgOpenGPS-Official/Rate_Control/tree/4c3933daf50ff783478453acdddedc1778007b5d/SwitchBox/SwitchBox2"
+      }
+    },
+    {
+      "id": "switchbox3",
+      "title": "SwitchBox3",
+      "kind": "switch-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "path": "SwitchBox/SwitchBox3",
+        "url": "https://github.com/AgOpenGPS-Official/Rate_Control/tree/4c3933daf50ff783478453acdddedc1778007b5d/SwitchBox/SwitchBox3"
+      }
+    },
+    {
+      "id": "waveshare-machine",
+      "title": "Waveshare ESP32-S3 machine module lead",
+      "kind": "machine-module-lead",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "Esp32Modules/Machine_ESP32S3_Waveshare/README.md",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/Esp32Modules/Machine_ESP32S3_Waveshare/README.md"
+      }
+    },
+    {
+      "id": "machine-usb",
+      "title": "Machine USB schematic lead",
+      "kind": "machine-module-lead",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "Misc/Schematics/MachineUSB_Schematic.png",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/Misc/Schematics/MachineUSB_Schematic.png"
+      }
+    },
+    {
+      "id": "mtz-esp32",
+      "title": "MTZ ESP32 pinout lead",
+      "kind": "firmware-hardware-lead",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "Misc/MTZ/ESP32/ESP32 pinout.pdf",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/blob/c8a3da731059fe27af254af68d6dc0db7dc03939/Misc/MTZ/ESP32/ESP32%20pinout.pdf"
+      }
+    },
+    {
+      "id": "buckwheat-breakout",
+      "title": "BuckWheat Micro F9P breakout source",
+      "kind": "positioning-interface",
+      "review_status": "discovered-unreviewed",
+      "indexed_record_id": null,
+      "source": {
+        "repository": "AgOpenGPS-Official/Boards",
+        "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
+        "path": "Ublox F9P/BuckWheat Micro breakout",
+        "url": "https://github.com/AgOpenGPS-Official/Boards/tree/c8a3da731059fe27af254af68d6dc0db7dc03939/Ublox%20F9P/BuckWheat%20Micro%20breakout"
+      }
+    }
+  ]
+}

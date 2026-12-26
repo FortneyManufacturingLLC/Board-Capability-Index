@@ -3751,6 +3751,1472 @@
           ]
         }
       ]
+    },
+    {
+      "id": "agopengps-rate-rc12-3",
+      "title": "AgOpenGPS Nano Rate Control RC12-3",
+      "version": "RC12-3",
+      "schema_version": 1,
+      "category": "rate and section control",
+      "evidence_status": "source-reviewed",
+      "scope": "J6 field terminal, J7 external relay interface, J9/J5/J4 motor-control logic connectors reviewed. Nano/module sockets, Ethernet and assembled external drivers remain partial.",
+      "source_baseline": {
+        "repository": "AgOpenGPS-Official/Rate_Control",
+        "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+        "research_date": "2026-12-26"
+      },
+      "sources": {
+        "schematic": {
+          "path": "Nano/RC12-3/RC12-3 Schematic.pdf",
+          "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+          "url": "https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/Nano/RC12-3/RC12-3%20Schematic.pdf",
+          "sha256": "12328cad6f41c3eac5567c6503d306a73e3025ce7799b4558c16ce0adfc86201"
+        },
+        "config": {
+          "path": "Nano/RC12-3/R12-3 config.txt",
+          "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+          "url": "https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/Nano/RC12-3/R12-3%20config.txt",
+          "sha256": "11e77689ea68c6e78507c8657be926c529e3399dcbe0f0f46fb7a0e03b66c34a"
+        },
+        "pcb": {
+          "path": "Nano/RC12-3/RC12-3.kicad_pcb",
+          "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
+          "url": "https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/Nano/RC12-3/RC12-3.kicad_pcb",
+          "sha256": "93234beaf6bcbcbbaeee05f95780582e29254820443988fa15fc1a18794a00cb"
+        }
+      },
+      "connector": {
+        "id": "J6",
+        "type": "1x14 field screw terminal",
+        "positions": 14,
+        "coverage": "all_positions_source_reviewed",
+        "orientation": {
+          "status": "schematic_numbering_only",
+          "evidence": "Connector symbol numbers reviewed. PCB mating-face or wire-entry orientation remains unestablished."
+        },
+        "pins": [
+          {
+            "pin": 1,
+            "label": "Pressure",
+            "capabilities": [
+              "AI-VOLTAGE"
+            ],
+            "direction": "input",
+            "evidence_status": "source-reviewed",
+            "fact": "Field pressure input feeds selectable divider/bypass, 470 ohm series filtering and BAT42 clamps ahead of Nano pressure input. J3 selects the source-labeled 12 V sensor divider or 5 V sensor branch. Full valid input window and calibration remain unqualified.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pin1, J3 and R6/R8/R9/C9/D5/D6"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 2,
+            "label": "WorkSwitch",
+            "capabilities": [
+              "DI-DIGITAL"
+            ],
+            "direction": "input",
+            "evidence_status": "source-reviewed",
+            "fact": "PC817 optocoupler LED is supplied from +5 V through 270 ohms, with field-side diode path to WorkSwitch. Ground-sinking switch interface. Absolute input voltage limits remain unknown.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pin2, U2/R5/D4"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 3,
+            "label": "Flow Sensor1",
+            "capabilities": [
+              "DI-PULSE"
+            ],
+            "direction": "input",
+            "evidence_status": "source-reviewed",
+            "fact": "PC817 LED field path through diode to Flow Sensor1, fed from +5 V through 270 ohms. A sinking pulse output is required for this path. Pulse-width/frequency envelope and external voltage tolerance remain unqualified.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pin3, U3/R7/D3"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 4,
+            "label": "Flow Sensor2",
+            "capabilities": [
+              "DI-PULSE"
+            ],
+            "direction": "input",
+            "evidence_status": "source-reviewed",
+            "fact": "PC817 LED field path through diode to Flow Sensor2, fed from +5 V through 270 ohms. A sinking pulse output is required for this path. Pulse-width/frequency envelope and external voltage tolerance remain unqualified.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pin4, U1/R2/D1"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 5,
+            "label": "12V",
+            "capabilities": [
+              "PS-SUPPLY-RAIL"
+            ],
+            "direction": "supply rail",
+            "evidence_status": "source-reviewed",
+            "fact": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins5-8, D2 and RG1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ]
+          },
+          {
+            "pin": 6,
+            "label": "12V",
+            "capabilities": [
+              "PS-SUPPLY-RAIL"
+            ],
+            "direction": "supply rail",
+            "evidence_status": "source-reviewed",
+            "fact": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins5-8, D2 and RG1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ]
+          },
+          {
+            "pin": 7,
+            "label": "12V",
+            "capabilities": [
+              "PS-SUPPLY-RAIL"
+            ],
+            "direction": "supply rail",
+            "evidence_status": "source-reviewed",
+            "fact": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins5-8, D2 and RG1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ]
+          },
+          {
+            "pin": 8,
+            "label": "12V",
+            "capabilities": [
+              "PS-SUPPLY-RAIL"
+            ],
+            "direction": "supply rail",
+            "evidence_status": "source-reviewed",
+            "fact": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins5-8, D2 and RG1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ]
+          },
+          {
+            "pin": 9,
+            "label": "GND",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "direction": "return",
+            "evidence_status": "source-reviewed",
+            "fact": "Common ground return shared with board and field circuits.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins9-12"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 10,
+            "label": "GND",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "direction": "return",
+            "evidence_status": "source-reviewed",
+            "fact": "Common ground return shared with board and field circuits.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins9-12"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 11,
+            "label": "GND",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "direction": "return",
+            "evidence_status": "source-reviewed",
+            "fact": "Common ground return shared with board and field circuits.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins9-12"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 12,
+            "label": "GND",
+            "capabilities": [
+              "PS-RETURN"
+            ],
+            "direction": "return",
+            "evidence_status": "source-reviewed",
+            "fact": "Common ground return shared with board and field circuits.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins9-12"
+              }
+            ],
+            "parameters": []
+          },
+          {
+            "pin": 13,
+            "label": "5V",
+            "capabilities": [
+              "PS-SUPPLY-OUT"
+            ],
+            "direction": "output",
+            "evidence_status": "source-reviewed",
+            "fact": "Shared +5 V regulator rail for sensor/accessory excitation. Full available output current remains unspecified at assembly scope.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins13-14 and RG1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Schematic supply rail. Tolerance and current budget require qualification.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ]
+          },
+          {
+            "pin": 14,
+            "label": "5V",
+            "capabilities": [
+              "PS-SUPPLY-OUT"
+            ],
+            "direction": "output",
+            "evidence_status": "source-reviewed",
+            "fact": "Shared +5 V regulator rail for sensor/accessory excitation. Full available output current remains unspecified at assembly scope.",
+            "evidence": [
+              {
+                "source": "schematic",
+                "locator": "PDF page 1, J6 pins13-14 and RG1"
+              }
+            ],
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Schematic supply rail. Tolerance and current budget require qualification.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ]
+          }
+        ]
+      },
+      "auxiliary_connectors": [
+        {
+          "id": "J7",
+          "type": "2x10 external relay logic header",
+          "positions": 20,
+          "coverage": "all_positions_source_reviewed",
+          "orientation": {
+            "status": "schematic_numbering_only",
+            "evidence": "Connector symbol numbers reviewed. PCB mating-face or wire-entry orientation remains unestablished."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "GND",
+              "capabilities": [
+                "PS-RETURN"
+              ],
+              "direction": "return",
+              "evidence_status": "source-reviewed",
+              "fact": "Common board ground supplied to external relay electronics.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pins1-2"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 2,
+              "label": "GND",
+              "capabilities": [
+                "PS-RETURN"
+              ],
+              "direction": "return",
+              "evidence_status": "source-reviewed",
+              "fact": "Common board ground supplied to external relay electronics.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pins1-2"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 3,
+              "label": "GPB0",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB0 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin3, U4 GPB0"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad3 to U4 pinfunction GPB0, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 4,
+              "label": "GPA7",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA7 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin4, U4 GPA7"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad4 to U4 pinfunction GPA7, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 5,
+              "label": "GPB1",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB1 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin5, U4 GPB1"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad5 to U4 pinfunction GPB1, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 6,
+              "label": "GPA6",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA6 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin6, U4 GPA6"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad6 to U4 pinfunction GPA6, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 7,
+              "label": "GPB2",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB2 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin7, U4 GPB2"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad7 to U4 pinfunction GPB2, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 8,
+              "label": "GPA5",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA5 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin8, U4 GPA5"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad8 to U4 pinfunction GPA5, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 9,
+              "label": "GPB3",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB3 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin9, U4 GPB3"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad9 to U4 pinfunction GPB3, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 10,
+              "label": "GPA4",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA4 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin10, U4 GPA4"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad10 to U4 pinfunction GPA4, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 11,
+              "label": "GPB4",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB4 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin11, U4 GPB4"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad11 to U4 pinfunction GPB4, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 12,
+              "label": "GPA3",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA3 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin12, U4 GPA3"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad12 to U4 pinfunction GPA3, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 13,
+              "label": "GPB5",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB5 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin13, U4 GPB5"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad13 to U4 pinfunction GPB5, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 14,
+              "label": "GPA2",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA2 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin14, U4 GPA2"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad14 to U4 pinfunction GPA2, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 15,
+              "label": "GPB6",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB6 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin15, U4 GPB6"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad15 to U4 pinfunction GPB6, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 16,
+              "label": "GPA1",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA1 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin16, U4 GPA1"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad16 to U4 pinfunction GPA1, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 17,
+              "label": "GPB7",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPB7 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin17, U4 GPB7"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad17 to U4 pinfunction GPB7, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 18,
+              "label": "GPA0",
+              "capabilities": [
+                "IO-LOGIC"
+              ],
+              "direction": "configurable I/O",
+              "evidence_status": "source-reviewed",
+              "fact": "Direct U4 MCP23017 GPA0 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pin18, U4 GPA0"
+                },
+                {
+                  "source": "pcb",
+                  "locator": "J7 pad18 to U4 pinfunction GPA0, matching native net ID"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "logic_supply_voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 19,
+              "label": "+5V",
+              "capabilities": [
+                "PS-SUPPLY-OUT"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Shared +5 V rail supplied to external relay electronics. Coil/module consumption and total current budget require the selected external module.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pins19-20"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Published rail label. Available current unknown.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            },
+            {
+              "pin": 20,
+              "label": "+5V",
+              "capabilities": [
+                "PS-SUPPLY-OUT"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Shared +5 V rail supplied to external relay electronics. Coil/module consumption and total current budget require the selected external module.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J7 pins19-20"
+                }
+              ],
+              "parameters": [
+                {
+                  "name": "voltage",
+                  "value": 5,
+                  "unit": "V",
+                  "kind": "nominal",
+                  "conditions": "Published rail label. Available current unknown.",
+                  "source_ids": [
+                    "schematic"
+                  ]
+                },
+                {
+                  "name": "qualified_continuous_current",
+                  "value": null,
+                  "unit": "A",
+                  "kind": "unknown",
+                  "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                  "source_ids": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "J9",
+          "type": "1x5 motor-control logic header",
+          "positions": 5,
+          "coverage": "all_positions_source_reviewed",
+          "orientation": {
+            "status": "schematic_numbering_only",
+            "evidence": "Connector symbol numbers reviewed. PCB mating-face or wire-entry orientation remains unestablished."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "Dir1",
+              "capabilities": [
+                "DO-DIRECTION-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Nano direction signal for external motor driver1. Also exposed on J5 pin1.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J9 pin1 and J5 pin1"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 2,
+              "label": "PWM1",
+              "capabilities": [
+                "DO-PWM-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Nano PWM signal for external motor driver1. Also exposed on J5 pin2. Output timing and voltage limits require exact controller/firmware qualification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J9 pin2 and J5 pin2"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 3,
+              "label": "Dir2",
+              "capabilities": [
+                "DO-DIRECTION-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Nano direction signal for external motor driver2. Also exposed on J4 pin1.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J9 pin3 and J4 pin1"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 4,
+              "label": "PWM2",
+              "capabilities": [
+                "DO-PWM-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Nano PWM signal for external motor driver2. Also exposed on J4 pin2. Output timing and voltage limits require exact controller/firmware qualification.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J9 pin4 and J4 pin2"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 5,
+              "label": "GND",
+              "capabilities": [
+                "PS-SIGNAL-RETURN"
+              ],
+              "direction": "return",
+              "evidence_status": "source-reviewed",
+              "fact": "Common signal ground for both motor-driver control channels.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J9 pin5"
+                }
+              ],
+              "parameters": []
+            }
+          ]
+        },
+        {
+          "id": "J5",
+          "type": "1x4 motor-control connector",
+          "positions": 4,
+          "coverage": "all_positions_source_reviewed",
+          "orientation": {
+            "status": "schematic_numbering_only",
+            "evidence": "Connector symbol numbers reviewed. PCB mating-face or wire-entry orientation remains unestablished."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "Dir1",
+              "capabilities": [
+                "DO-DIRECTION-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Duplicate of J9 pin1. Consumes the same motor direction resource.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J5 pin1"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 2,
+              "label": "PWM1",
+              "capabilities": [
+                "DO-PWM-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Duplicate of J9 pin2. Consumes the same PWM resource.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J5 pin2"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 3,
+              "label": "NC",
+              "capabilities": [
+                "SP-NOT-CONNECTED"
+              ],
+              "direction": "unconnected",
+              "evidence_status": "source-reviewed",
+              "fact": "Source symbol marks this position unconnected.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J5 pin3"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 4,
+              "label": "GND",
+              "capabilities": [
+                "PS-SIGNAL-RETURN"
+              ],
+              "direction": "return",
+              "evidence_status": "source-reviewed",
+              "fact": "Common ground for external motor control.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J5 pin4"
+                }
+              ],
+              "parameters": []
+            }
+          ]
+        },
+        {
+          "id": "J4",
+          "type": "1x4 motor-control connector",
+          "positions": 4,
+          "coverage": "all_positions_source_reviewed",
+          "orientation": {
+            "status": "schematic_numbering_only",
+            "evidence": "Connector symbol numbers reviewed. PCB mating-face or wire-entry orientation remains unestablished."
+          },
+          "pins": [
+            {
+              "pin": 1,
+              "label": "Dir2",
+              "capabilities": [
+                "DO-DIRECTION-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Duplicate of J9 pin3. Consumes the same motor direction resource.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J4 pin1"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 2,
+              "label": "PWM2",
+              "capabilities": [
+                "DO-PWM-LOGIC"
+              ],
+              "direction": "output",
+              "evidence_status": "source-reviewed",
+              "fact": "Duplicate of J9 pin4. Consumes the same PWM resource.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J4 pin2"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 3,
+              "label": "NC",
+              "capabilities": [
+                "SP-NOT-CONNECTED"
+              ],
+              "direction": "unconnected",
+              "evidence_status": "source-reviewed",
+              "fact": "Source symbol marks this position unconnected.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J4 pin3"
+                }
+              ],
+              "parameters": []
+            },
+            {
+              "pin": 4,
+              "label": "GND",
+              "capabilities": [
+                "PS-SIGNAL-RETURN"
+              ],
+              "direction": "return",
+              "evidence_status": "source-reviewed",
+              "fact": "Common ground for external motor control.",
+              "evidence": [
+                {
+                  "source": "schematic",
+                  "locator": "PDF page 1, J4 pin4"
+                }
+              ],
+              "parameters": []
+            }
+          ]
+        }
+      ],
+      "capability_groups": [
+        {
+          "id": "motor-control-1",
+          "capability": "GP-MOTOR-CONTROL",
+          "connector": "J9",
+          "pins": [
+            1,
+            2,
+            5
+          ],
+          "conditions": "Direction, PWM and common return for one external motor driver. J5/J4 duplicate these logic resources. Motor power terminals and field load current belong to the selected external driver assembly.",
+          "source_ids": [
+            "schematic",
+            "config"
+          ]
+        },
+        {
+          "id": "motor-control-2",
+          "capability": "GP-MOTOR-CONTROL",
+          "connector": "J9",
+          "pins": [
+            3,
+            4,
+            5
+          ],
+          "conditions": "Direction, PWM and common return for one external motor driver. J5/J4 duplicate these logic resources. Motor power terminals and field load current belong to the selected external driver assembly.",
+          "source_ids": [
+            "schematic",
+            "config"
+          ]
+        }
+      ],
+      "shared_constraints": [
+        {
+          "id": "relay-module",
+          "detail": "J7 exposes MCP23017 logic and shared supply/return. External relay contacts, load power, trigger polarity and input demand require an exact relay module. Configuration lists 16 relay-bit assignments at address0x21. Physical header-to-logical-section mapping remains subject to firmware library bit-order review."
+        },
+        {
+          "id": "pressure-range",
+          "detail": "J3 offers alternative sensor scaling branches for one pressure input. Source labels 5V/12V sensor options. Sensor supply and signal-high voltage must be reviewed separately."
+        },
+        {
+          "id": "motor-drivers",
+          "detail": "J9, J5 and J4 expose two shared direction/PWM control channels. Their presence does not establish a motor load envelope. Choose and qualify the external Cytron or other driver, wiring and power source."
+        }
+      ],
+      "coverage_notes": [
+        "47 connector positions reviewed across five connectors. Logical channel capacity and physical contact count describe different resources.",
+        "Source PDF has no extractable text. Connector symbols and circuit paths visually inspected at enlarged resolution. J7 connections cross-checked against native PCB nets. Physical connector orientation remains open.",
+        "Continuous current, simultaneous budgets, sensor input windows and exact external module populations remain unqualified."
+      ]
     }
   ]
 }

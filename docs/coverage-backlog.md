@@ -1,6 +1,6 @@
 # Initial coverage and next research
 
-The first seed reviews the main 23-position field connector of four designs, totaling 92 positions.
+The catalog indexes five designs and 139 connector positions. Four main 23-position field connectors contribute 92 positions. RC12-3 contributes 47 positions across five connectors.
 
 | Design | Source baseline | Reviewed scope |
 | --- | --- | --- |
@@ -8,6 +8,7 @@ The first seed reviews the main 23-position field connector of four designs, tot
 | AIO v4.5 Micro | Same commit | J2 AMPSEAL |
 | RC11-2 | AgOpenGPS-Official/Rate_Control `4c3933daf50ff783478453acdddedc1778007b5d` | J12 AMPSEAL |
 | RC15 | Same commit | J2 AMPSEAL, both published section modes |
+| RC12-3 | Same commit | J6 field14, J7 relay-logic20, J9 motor-control5, J5/J4 motor-control4 each |
 
 Connector mating-face versus wire-side captions remain unresolved. The UI therefore presents numerical pin order. Pin orientation must be confirmed before producing wiring harness instructions.
 
@@ -17,7 +18,9 @@ AIO Standard and Micro have byte-identical source pinout images, while their rel
 
 ## Expand the board census
 
-Create a source-backed inventory of current and historical AgOpenGPS board releases, including other AIO revisions and connector formats, standalone autosteer designs, legacy controller boards and additional rate/section designs. Add exact revision records incrementally. The four seeds are the initial reviewed set.
+The [source census](../site/census.html) records 21 leads from the two official repository snapshots. Five have partial pin indexes. Sixteen await identity and pin review, including standalone autosteer archives, the Teensy CAN board, older AIO collections, Panda and analog adapters, relay/switch interfaces and machine-module leads. Exact hardware identity and duplicate/archive equivalence remain open.
+
+RC12-3 J7 exposes logic-level expander pins and supply rails to external relay electronics. Native PCB nets cross-check the visually reviewed source PDF. Its even-numbered GPA bank runs in reverse order, while the odd-numbered GPB bank runs forward. The two motor-control channels are duplicated across J9 and J5/J4. External driver and relay assemblies determine the field-load envelope.
 
 ## Complete each assembly
 
@@ -25,4 +28,4 @@ Review auxiliary connectors, serial/IMU/GNSS interfaces, alternative connector p
 
 ## Expand the equipment census
 
-Priorities include additional electric steering motors and wheel drives, wheel-angle sensors, hydraulic steering valves, engage valves, pressure/current kickout sensors, work switches, flowmeters, section valves, regulating valves and pump drivers. Exact ordering codes, connectors and harness diagrams must accompany electrical requirements. The first equipment seed includes a Phidgets motor and HydraForce coil options for autosteer research. Wheel-angle sensor manufacturer specifications remain a research gap.
+Priorities include additional electric steering motors and wheel drives, hydraulic steering valves, engage valves, pressure/current kickout sensors, work switches, flowmeters, section valves, regulating valves and pump drivers. Exact ordering codes, connectors and harness diagrams must accompany electrical requirements. The equipment catalog includes a Phidgets motor, HydraForce coil options and two exact Honeywell RTY wheel-angle sensor candidates. Sensor/actuator installation and controller-specific compatibility remain qualification work.

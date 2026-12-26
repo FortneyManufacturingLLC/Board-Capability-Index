@@ -81,5 +81,41 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(json.loads(value)['title'], '</script><img src=x>')
 
 
+class BoardConnectorTests(unittest.TestCase):
+    def setUp(self):
+        self.records = catalog.load(catalog.ROOT / 'data/boards.json')['records']
+        self.registry = catalog.load(catalog.ROOT / 'data/capabilities.json')
+        self.board = next(r for r in self.records if r['id'] == 'agopengps-rate-rc12-3')
+
+    def test_auxiliary_connector_cannot_lose_position(self):
+        self.board['auxiliary_connectors'][0]['pins'].pop()
+        with self.assertRaisesRegex(ValueError, 'Incomplete connector'):
+            catalog.validate(self.records, self.registry, 'boards')
+
+    def test_connector_identity_is_unique(self):
+        self.board['auxiliary_connectors'][0]['id'] = self.board['connector']['id']
+        with self.assertRaisesRegex(ValueError, 'Duplicate connector'):
+            catalog.validate(self.records, self.registry, 'boards')
+
+    def test_group_resolves_its_own_connector(self):
+        self.board['capability_groups'][0]['pins'] = [1, 2, 6]
+        with self.assertRaisesRegex(ValueError, 'Invalid group members'):
+            catalog.validate(self.records, self.registry, 'boards')
+
+    def test_rc12_relay_bank_matches_reviewed_native_nets(self):
+        relay = self.board['auxiliary_connectors'][0]
+        labels = {p['pin']: p['label'] for p in relay['pins']}
+        expected = {3: 'GPB0', 4: 'GPA7', 5: 'GPB1', 6: 'GPA6', 7: 'GPB2', 8: 'GPA5', 9: 'GPB3', 10: 'GPA4', 11: 'GPB4', 12: 'GPA3', 13: 'GPB5', 14: 'GPA2', 15: 'GPB6', 16: 'GPA1', 17: 'GPB7', 18: 'GPA0'}
+        self.assertEqual({p: labels[p] for p in expected}, expected)
+        self.assertTrue(all(p['capabilities'] == ['IO-LOGIC'] for p in relay['pins'][2:18]))
+
+    def test_discovery_cannot_claim_missing_pin_index(self):
+        discovery = catalog.load(catalog.ROOT / 'data/discovery.json')
+        catalog.validate_discovery(discovery, self.records)
+        discovery['records'][0]['indexed_record_id'] = 'missing-board'
+        with self.assertRaisesRegex(ValueError, 'Invalid discovery reference'):
+            catalog.validate_discovery(discovery, self.records)
+
+
 if __name__ == '__main__':
     unittest.main()

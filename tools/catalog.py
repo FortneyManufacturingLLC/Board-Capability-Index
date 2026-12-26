@@ -8,6 +8,7 @@ import importlib.util
 import json
 import math
 import subprocess
+from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -59,6 +60,25 @@ def source_ids(record):
     return {s['id'] for s in sources}
 
 
+def board_connectors(record):
+    return [record['connector'], *record.get('auxiliary_connectors', [])]
+
+
+def validate_connector(connector, known, sources):
+    pins = connector['pins']
+    numbers = [p['pin'] for p in pins]
+    require(isinstance(connector['positions'], int) and connector['positions'] > 0, 'Invalid connector position count')
+    require(all(type(number) is int for number in numbers), 'Pin number must be an integer')
+    unique(numbers, 'pin number')
+    require(set(numbers) == set(range(1, connector['positions'] + 1)), 'Incomplete connector position map')
+    require(connector.get('orientation'), 'Missing connector orientation status')
+    for pin in pins:
+        require(pin['capabilities'] and set(pin['capabilities']) <= known, 'Unknown pin capability')
+        require(pin.get('fact') and pin.get('evidence'), 'Pin needs evidence and explanation')
+        require(all(e['source'] in sources and e['locator'] for e in pin['evidence']), 'Unknown pin source or missing locator')
+        validate_parameters(pin['parameters'], sources)
+
+
 def validate(records, registry, kind):
     require(registry['schema_version'] == 1, 'Unsupported registry version')
     capability_ids = [c['id'] for c in registry['capabilities']]
@@ -76,23 +96,20 @@ def validate(records, registry, kind):
                 require(len(source['sha256']) == 64 and all(c in '0123456789abcdef' for c in source['sha256']), 'Invalid source hash')
         if kind == 'boards':
             require(record['evidence_status'] == 'source-reviewed', 'Board qualification status requires separate evidence model')
-            connector = record['connector']
-            pins = connector['pins']
-            numbers = [p['pin'] for p in pins]
-            unique(numbers, 'pin number')
-            require(set(numbers) == set(range(1, connector['positions'] + 1)), 'Incomplete connector position map')
-            require(connector.get('orientation'), 'Missing connector orientation status')
+            connectors = board_connectors(record)
+            unique([c['id'] for c in connectors], 'connector ID')
+            by_connector = {c['id']: c for c in connectors}
+            for connector in connectors:
+                validate_connector(connector, known, sources)
             groups = record.get('capability_groups', [])
             unique([g['id'] for g in groups], 'group ID')
             for group in groups:
                 require(group['capability'] in known, 'Unknown group capability')
+                connector_id = group.get('connector', record['connector']['id'])
+                require(connector_id in by_connector, 'Unknown group connector')
+                numbers = [p['pin'] for p in by_connector[connector_id]['pins']]
                 require(group['pins'] and set(group['pins']) <= set(numbers), 'Invalid group members')
                 require(group['conditions'] and set(group['source_ids']) <= sources, 'Invalid group conditions or source')
-            for pin in pins:
-                require(pin['capabilities'] and set(pin['capabilities']) <= known, 'Unknown pin capability')
-                require(pin.get('fact') and pin.get('evidence'), 'Pin needs evidence and explanation')
-                require(all(e['source'] in sources and e['locator'] for e in pin['evidence']), 'Unknown pin source or missing locator')
-                validate_parameters(pin['parameters'], sources)
         else:
             require(record['status'] == 'candidate', 'Equipment qualification requires separate evidence model')
             require(record['requirements'], 'Equipment needs at least one connection role')
@@ -100,6 +117,32 @@ def validate(records, registry, kind):
                 require(requirement['capability'] in known, 'Unknown equipment capability')
                 require(requirement['role'], 'Missing connection role')
                 validate_parameters(requirement['parameters'], sources)
+
+
+def validate_discovery(discovery, records):
+    require(discovery['schema_version'] == 1, 'Unsupported discovery version')
+    unique([r['id'] for r in discovery['records']], 'discovery ID')
+    indexed_ids = {r['id'] for r in records}
+    for lead in discovery['records']:
+        require(lead['review_status'] in ['indexed-partial', 'discovered-unreviewed'], 'Invalid discovery status')
+        indexed = lead.get('indexed_record_id')
+        require((indexed in indexed_ids) if indexed else lead['review_status'] == 'discovered-unreviewed', 'Invalid discovery reference')
+        require(bool(indexed) == (lead['review_status'] == 'indexed-partial'), 'Discovery status does not match review scope')
+        source = lead['source']
+        require(len(source['commit']) == 40 and urlparse(source['url']).scheme == 'https', 'Invalid discovery source')
+
+
+def discovery_page(discovery):
+    rows = []
+    for record in discovery['records']:
+        title = escape(record['title'])
+        if record['indexed_record_id']:
+            title = f'<a href="index.html#{escape(record["indexed_record_id"])}">{title}</a>'
+        source = record['source']
+        rows.append(f'<tr><td>{title}</td><td>{escape(record["kind"])}</td><td>{escape(record["review_status"])}</td><td><a href="{escape(source["url"], quote=True)}">{escape(source["path"])}</a><br><small>{escape(source["repository"])} · {escape(source["commit"])}</small></td></tr>')
+    return '''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Board source census</title>
+<style>body{font:15px/1.6 Segoe UI,Arial,sans-serif;color:#203b43;background:#f3f5f5;max-width:1350px;margin:30px auto;padding:0 22px}h1{font-size:28px}a{color:#126c78}table{border-collapse:collapse;background:white;width:100%}th,td{text-align:left;vertical-align:top;border-bottom:1px solid #d3dfe1;padding:12px}small{overflow-wrap:anywhere}.table{overflow:auto}</style>
+<a href="index.html">Open indexed board pins</a><h1>Board source census</h1>''' + f'<p>{escape(discovery["scope"])}</p><p>{len(discovery["records"])} source leads. Discovered entries await pin and identity review.</p><div class="table"><table><thead><tr><th>Design or source lead</th><th>Kind</th><th>Review state</th><th>Exact source</th></tr></thead><tbody>' + '\n'.join(rows) + '</tbody></table></div></html>\n'
 
 
 def render_pinouts(records, registry, standards):
@@ -118,18 +161,21 @@ def render_pinouts(records, registry, standards):
     outputs = {}
     for board in records:
         capabilities = []
-        pins = []
-        for pin in board['connector']['pins']:
-            aliases = []
-            for cid in pin['capabilities']:
-                definition = definitions[cid]
-                alias = f'{cid}@{pin["pin"]}'
-                aliases.append(alias)
-                values = [f'{p["value"]} {p["unit"]} {p["kind"]}' for p in pin['parameters'] if p['value'] is not None]
-                source = board['sources'][pin['evidence'][0]['source']]['url']
-                capabilities.append(dict(id=alias, label=definition['label'], short_label=definition['label'], category=definition['category'], rating=' / '.join(values) or 'limits unknown', color=colors[definition['category']], srs=source, requirements=[]))
-            pins.append(dict(number=str(pin['pin']), name=pin['label'], capabilities=aliases))
-        manifest = dict(title=board['title'], subtitle='Source-reviewed allocation. Electrical qualification and connector viewing face remain open.', views=['ordered'], connectors=[dict(id=board['connector']['id'], label=board['connector']['type'], columns=2, pins=pins)])
+        connectors = []
+        for connector in board_connectors(board):
+            pins = []
+            for pin in connector['pins']:
+                aliases = []
+                for cid in pin['capabilities']:
+                    definition = definitions[cid]
+                    alias = f'{cid}@{connector["id"]}.{pin["pin"]}'
+                    aliases.append(alias)
+                    values = [f'{p["value"]} {p["unit"]} {p["kind"]}' for p in pin['parameters'] if p['value'] is not None]
+                    source = board['sources'][pin['evidence'][0]['source']]['url']
+                    capabilities.append(dict(id=alias, label=definition['label'], short_label=definition['label'], category=definition['category'], rating=' / '.join(values) or 'limits unknown', color=colors[definition['category']], srs=source, requirements=[]))
+                pins.append(dict(number=str(pin['pin']), name=pin['label'], capabilities=aliases))
+            connectors.append(dict(id=connector['id'], label=connector['type'], columns=2, pins=pins))
+        manifest = dict(title=board['title'], subtitle='Source-reviewed allocation. Electrical qualification and connector viewing face remain open.', views=['ordered'], connectors=connectors)
         statuses = {c['id']: dict(status='documented', requirements=[], missing=[], waived=[]) for c in capabilities}
         view, config = renderer.resolve_views(manifest)[0]
         svg = renderer.render_view_svg(view, config, capabilities, manifest, statuses, True, include_key=False)
@@ -144,6 +190,7 @@ def build_outputs(records, registry, kind, standards=None):
     if kind == 'boards':
         require(standards is not None, 'Board generation needs --standards checkout')
         outputs.update(render_pinouts(records, registry, standards))
+        outputs['census.html'] = discovery_page(load(ROOT / 'data/discovery.json'))
     return outputs
 
 
@@ -163,6 +210,8 @@ def main():
         digest = hashlib.sha256(registry_path.read_bytes()).hexdigest()
         require(lock['capabilities_sha256'] == digest, 'Shared capability snapshot differs from lock')
     validate(data['records'], registry, kind)
+    if kind == 'boards':
+        validate_discovery(load(ROOT / 'data/discovery.json'), data['records'])
     if not args.validate_only:
         outputs = build_outputs(data['records'], registry, kind, args.standards)
         for relative, content in outputs.items():

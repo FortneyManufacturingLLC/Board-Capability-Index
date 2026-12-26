@@ -6,6 +6,12 @@ The registry in `data/capabilities.json` owns shared capability IDs. Definitions
 
 `data/boards.json` identifies the exact source revision and reviewed connector scope. Each numbered position carries its printed label, schematic fact, direction, capability IDs, source locators and parameter claims. A complete connector position map can coexist with partial review of the full board.
 
+`connector` identifies the primary reviewed connector. Optional `auxiliary_connectors` uses the same complete-position contract for additional reviewed connectors. Other source observations in `additional_connectors` can remain research notes until their positions have the indexed contract. Pin identity includes both connector ID and position number.
+
+Each group can name its `connector`. An omitted connector selects the primary connector, preserving existing records. Cross-connector installation bindings remain explicit qualification work.
+
+`data/discovery.json` records source-backed designs and discovery leads with `indexed-partial` or `discovered-unreviewed` states. Source collections, archives and firmware/hardware leads retain their distinct kinds. Hardware identity and duplicate-source equivalence require review before adding a pin record. Discovery entries carry no inferred pin capability claims.
+
 `capability_groups` consumes multiple physical positions together. H-bridge terminals, CAN conductors and the wheel-angle interface require their complete group and supporting configuration. `assembly_conditions`, `shared_constraints`, `resource_groups` and `modes` retain population choices, jumpers, mutually exclusive uses and firmware limitations.
 
 Record IDs remain stable for an exact hardware design. A materially different hardware revision receives a separate record. Corrections to research use Git history and retain their source baseline. Catalog edits do not imply a new physical-board revision.

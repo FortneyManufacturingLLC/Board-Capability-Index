@@ -4,11 +4,11 @@
 
 Source-backed per-pin capabilities of agricultural controller boards, including autosteer, rate and section control.
 
-The initial catalog contains four board designs and 92 positions across their main field connectors. Each record preserves exact revision, source baseline, assembly conditions, alternative modes, shared resources and unresolved limits.
+The catalog contains five board designs and 139 indexed connector positions. Each record preserves exact revision, source baseline, assembly conditions, alternative modes, shared resources and unresolved limits. A separate [source census](site/census.html) tracks 21 source leads with explicit review states.
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. It includes searchable records, source-linked pin tables and capability-box pinouts generated with the existing engineering-standards renderer.
 
-The shared capability registry lives in `data/capabilities.json`. Equipment Interface Index consumes an exact snapshot of that registry. UFC selects coverage from both catalogs and records its chosen cases in its own SRS.
+The shared capability registry lives in `data/capabilities.json`. Equipment Interface Index consumes an exact snapshot of that registry. UFC selects coverage from both catalogs and records its chosen cases in its own SRS. [Equipment catalog](https://github.com/FortneyManufacturingLLC/Equipment-Interface-Index/tree/codex/initial-indexes)
 
 ## Validate and regenerate
 
