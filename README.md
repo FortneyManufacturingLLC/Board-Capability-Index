@@ -8,7 +8,7 @@ The catalog contains five board designs and 139 indexed connector positions. Eac
 
 Open [the offline browser](site/index.html) after cloning or downloading this repository. It includes searchable records, source-linked pin tables and capability-box pinouts generated with the existing engineering-standards renderer.
 
-The shared capability registry lives in `data/capabilities.json`. Equipment Interface Index consumes an exact snapshot of that registry. UFC selects coverage from both catalogs and records its chosen cases in its own SRS. [Equipment catalog](https://github.com/FortneyManufacturingLLC/Equipment-Interface-Index/tree/codex/initial-indexes)
+Capability Contracts owns the shared registry and contract behavior. `data/capabilities.json` is a locked compatibility snapshot. Both indexes consume the same exact contracts bundle. [Contract integration and profile queries](docs/capability-contracts.md)
 
 ## Validate and regenerate
 
@@ -17,7 +17,7 @@ git clone https://github.com/FortneyManufacturingLLC/engineering-standards ../en
 git -C ../engineering-standards checkout fc4b09088cfddfeaf1175a99adefa9a0dd2ecce2
 python tools/catalog.py --standards ../engineering-standards
 python tools/catalog.py --standards ../engineering-standards --check
-python -m unittest discover -s tools -p test_catalog.py
+python -m unittest discover -s tools -p 'test_*.py'
 ```
 
 `tools/standards.json` pins the renderer source. Generation rejects a different commit or locally modified renderer. Numerical order is used while physical viewing captions remain unresolved.

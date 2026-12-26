@@ -15,5 +15,5 @@ jobs:
           repository: FortneyManufacturingLLC/engineering-standards
           ref: fc4b09088cfddfeaf1175a99adefa9a0dd2ecce2
           path: .engineering-standards
-      - run: python -m unittest discover -s tools -p test_catalog.py
+      - run: python -m unittest discover -s tools -p 'test_*.py'
       - run: python tools/catalog.py --standards .engineering-standards --check

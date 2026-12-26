@@ -782,7 +782,615 @@
             "readme"
           ]
         }
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-J2.1-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.1",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Published supply label. Available assembly current and tolerance remain unknown.",
+                "source_ids": [
+                  "pinout"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal 5 V wheel-angle sensor supply from MC7805CTG regulator. Assembly-level available current is unspecified."
+          },
+          {
+            "id": "offer-J2.2-AI-DIFFERENTIAL",
+            "capability": "AI-DIFFERENTIAL",
+            "endpoint": "J2.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "WAS high/signal input through 1.5 kohm filter resistor to ADS1115 AIN0, with 10 nF filtering and Schottky clamp to WAS supply. The pinout label uses 5V High."
+          },
+          {
+            "id": "offer-J2.3-AI-DIFFERENTIAL",
+            "capability": "AI-DIFFERENTIAL",
+            "endpoint": "J2.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "WAS low/reference input through 1.5 kohm filter resistor to ADS1115 AIN1, with 10 nF filtering and ground clamp. Can support differential WAS measurement. The pinout label uses 5V Low."
+          },
+          {
+            "id": "offer-J2.4-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common board ground, shared with pins 21 and 23."
+          },
+          {
+            "id": "offer-J2.5-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.5",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Cytron MD13S MA motor output when fitted. Also selected as Danfoss signal output through the Danfoss Us jumper and TC4427 stage. Shared alternatives require assembly/configuration selection."
+          },
+          {
+            "id": "offer-J2.6-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.6",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Cytron MD13S MB motor output when fitted. JPG labels LOCK/RIGHT. Exact v4.5 schematics connect this pin to RIGHT. Additional LOCK interpretation remains unresolved."
+          },
+          {
+            "id": "offer-J2.7-DO-HIGH-SIDE",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "J2.7",
+            "parameters": [
+              {
+                "name": "current",
+                "value": 5,
+                "unit": "A",
+                "kind": "continuous-source-claim",
+                "conditions": "Source release-note design claim. Assembly population, thermal environment and connector rating are outside this statement.",
+                "source_ids": [
+                  "readme"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "High-side output from +12v_board through IRF5305PBF circuit, controlled by PWM2. Intended engage 6/2 circuit. Shared with Danfoss driver supply."
+          },
+          {
+            "id": "offer-J2.8-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J2.8",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupler input, diode-protected field path, with 270 ohm resistor from 5V2 to opto LED. The on-board button closes the field side to ground. Field switch to common ground is shown by this circuit."
+          },
+          {
+            "id": "offer-J2.9-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J2.9",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupler input with the same 5V2/270 ohm field-side bias and grounding switch arrangement as steer input."
+          },
+          {
+            "id": "offer-J2.10-AI-VOLTAGE",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Shared remote/kickout or pressure/current-loop sensor connection. Select remote jumper for switch input, pressure jumper for documented 0-5 V sensor input, or pressure plus 4-20ma jumpers for documented 4-20 mA sensor. Current-sense kickout uses on-board Cytron supply current path separately."
+          },
+          {
+            "id": "offer-J2.10-AI-CURRENT-LOOP",
+            "capability": "AI-CURRENT-LOOP",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Shared remote/kickout or pressure/current-loop sensor connection. Select remote jumper for switch input, pressure jumper for documented 0-5 V sensor input, or pressure plus 4-20ma jumpers for documented 4-20 mA sensor. Current-sense kickout uses on-board Cytron supply current path separately."
+          },
+          {
+            "id": "offer-J2.10-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Shared remote/kickout or pressure/current-loop sensor connection. Select remote jumper for switch input, pressure jumper for documented 0-5 V sensor input, or pressure plus 4-20ma jumpers for documented 4-20 mA sensor. Current-sense kickout uses on-board Cytron supply current path separately."
+          },
+          {
+            "id": "offer-J2.11-AI-MCU-UNCONDITIONED",
+            "capability": "AI-MCU-UNCONDITIONED",
+            "endpoint": "J2.11",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Header/jumper connects external A12B to internal A12 (Teensy pin 26). Direct MCU-linked expansion path. Board source establishes no external voltage tolerance or general-purpose industrial input conditioning."
+          },
+          {
+            "id": "offer-J2.12-AI-MCU-UNCONDITIONED",
+            "capability": "AI-MCU-UNCONDITIONED",
+            "endpoint": "J2.12",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Header/jumper connects external A13B to internal A13 (Teensy pin 27). Direct MCU-linked expansion path. Electrical limits unspecified in board evidence."
+          },
+          {
+            "id": "offer-J2.13-AI-MCU-UNCONDITIONED",
+            "capability": "AI-MCU-UNCONDITIONED",
+            "endpoint": "J2.13",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Header/jumper connects external A14B to internal A14 (Teensy pin 38). Direct MCU-linked expansion path. Electrical limits unspecified in board evidence."
+          },
+          {
+            "id": "offer-J2.14-DO-PULSE",
+            "capability": "DO-PULSE",
+            "endpoint": "J2.14",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupler transistor output through series resistors. Speed+ pullup selection provides 5V2 or +12v_board via 2.2 kohm resistor. Header/solder-jumper configuration matters."
+          },
+          {
+            "id": "offer-J2.15-PS-SIGNAL-RETURN",
+            "capability": "PS-SIGNAL-RETURN",
+            "endpoint": "J2.15",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Other side of speed optocoupler transistor through protection diode. Can be grounded by Speed- header/solder-jumper. This pin pair forms the speed-pulse output circuit."
+          },
+          {
+            "id": "offer-J2.16-PI-CAN-H",
+            "capability": "PI-CAN-H",
+            "endpoint": "J2.16",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "CAN high from MCP2562-E/SN transceiver. Shared CAN1 bus with pin17. Optional 120 ohm termination through JP2."
+          },
+          {
+            "id": "offer-J2.17-PI-CAN-L",
+            "capability": "PI-CAN-L",
+            "endpoint": "J2.17",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "CAN low from MCP2562-E/SN transceiver, paired with pin16. CAN hardware population is optional."
+          },
+          {
+            "id": "offer-J2.18-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J2.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Dedicated alternative Cytron power input. Standard uses CYTRON_AUX, Micro uses Cytron_PWR net name. Routes to motor supply through configured board wiring/current sense."
+          },
+          {
+            "id": "offer-J2.19-SP-NOT-CONNECTED",
+            "capability": "SP-NOT-CONNECTED",
+            "endpoint": "J2.19",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "JPG has an unlabeled leader. Both exact schematics mark J2 pin19 with a no-connect cross."
+          },
+          {
+            "id": "offer-J2.20-PS-SUPPLY-RAIL",
+            "capability": "PS-SUPPLY-RAIL",
+            "endpoint": "J2.20",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Board rail after the input protection path, exposed at field connector. Nominal +12 V label. No assembly current rating established."
+          },
+          {
+            "id": "offer-J2.21-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.21",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common ground with pins4 and23."
+          },
+          {
+            "id": "offer-J2.22-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J2.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal +12 V board power input. Micro readme explicitly requires installing a Mini ATO blade fuse. Supported supply range and fuse size remain unspecified in inspected evidence."
+          },
+          {
+            "id": "offer-J2.23-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.23",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common ground with pins4 and21."
+          },
+          {
+            "id": "offer-group-was",
+            "capability": "GP-WAS",
+            "endpoint": "J2.group.was",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.1",
+                "J2.2",
+                "J2.3",
+                "J2.4"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Wheel-angle sensor supply, differential signal pair and common return. Input limits and full sensor compatibility require qualification."
+          },
+          {
+            "id": "offer-group-steering-motor",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.steering-motor",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.5",
+                "J2.6"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "readme"
+            ],
+            "conditions": "Cytron MD13S assembly selected and fitted. Shared Danfoss alternatives and input power configuration must be resolved. Assembly current limit unknown."
+          },
+          {
+            "id": "offer-group-can",
+            "capability": "PI-CAN",
+            "endpoint": "J2.group.can",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.16",
+                "J2.17"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "readme"
+            ],
+            "conditions": "Requires optional CAN transceiver/protection population and termination selection."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-supply-J2.18",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          },
+          {
+            "id": "request-supply-J2.22",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "cytron-steering",
+            "label": "Cytron steering assembly",
+            "offer_ids": [
+              "offer-J2.1-PS-SUPPLY-OUT",
+              "offer-J2.2-AI-DIFFERENTIAL",
+              "offer-J2.3-AI-DIFFERENTIAL",
+              "offer-J2.4-PS-RETURN",
+              "offer-J2.5-DO-MODE-DEPENDENT",
+              "offer-J2.6-DO-MODE-DEPENDENT",
+              "offer-J2.7-DO-HIGH-SIDE",
+              "offer-J2.8-DI-DIGITAL",
+              "offer-J2.9-DI-DIGITAL",
+              "offer-J2.10-AI-VOLTAGE",
+              "offer-J2.10-AI-CURRENT-LOOP",
+              "offer-J2.10-DI-DIGITAL",
+              "offer-J2.11-AI-MCU-UNCONDITIONED",
+              "offer-J2.12-AI-MCU-UNCONDITIONED",
+              "offer-J2.13-AI-MCU-UNCONDITIONED",
+              "offer-J2.14-DO-PULSE",
+              "offer-J2.15-PS-SIGNAL-RETURN",
+              "offer-J2.16-PI-CAN-H",
+              "offer-J2.17-PI-CAN-L",
+              "offer-J2.18-PS-POWER-IN",
+              "offer-J2.19-SP-NOT-CONNECTED",
+              "offer-J2.20-PS-SUPPLY-RAIL",
+              "offer-J2.21-PS-RETURN",
+              "offer-J2.22-PS-POWER-IN",
+              "offer-J2.23-PS-RETURN",
+              "offer-group-was",
+              "offer-group-steering-motor",
+              "offer-group-can"
+            ],
+            "request_ids": [
+              "request-supply-J2.18",
+              "request-supply-J2.22"
+            ],
+            "conditions": "Assembly alternatives require the documented driver population and jumper selection. Other per-pin alternatives, optional CAN population, kickout modes, current limits and concurrent resources remain conditional. Dedicated input pin18 is ready without modification. To source from board input pin22, solder the two supply pads described by the readme. Fit Danfoss Us jumper. Optional population U3, H22, R10. Optional population U17 transceiver and D5 protection device. JP2 controls 120 ohm termination. Physical CAN pins alone do not establish installed CAN capability. Pin10 remote, voltage pressure and current-loop pressure modes share one field connection and require jumper selection. On-board motor current sensing is separate and requires the current sensor supply path. Select Speed+ pullup to 5V2 or +12v_board and Speed- ground connection using headers/solder jumpers. Exact default population/configuration was not independently established. H2 joins external A12B/A12, H5 joins A13B/A13, H15 joins A14B/A14.",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "readme"
+            ],
+            "evidence_status": "unknown"
+          },
+          {
+            "id": "danfoss-steering",
+            "label": "Danfoss steering assembly",
+            "offer_ids": [
+              "offer-J2.1-PS-SUPPLY-OUT",
+              "offer-J2.2-AI-DIFFERENTIAL",
+              "offer-J2.3-AI-DIFFERENTIAL",
+              "offer-J2.4-PS-RETURN",
+              "offer-J2.5-DO-MODE-DEPENDENT",
+              "offer-J2.6-DO-MODE-DEPENDENT",
+              "offer-J2.7-DO-HIGH-SIDE",
+              "offer-J2.8-DI-DIGITAL",
+              "offer-J2.9-DI-DIGITAL",
+              "offer-J2.10-AI-VOLTAGE",
+              "offer-J2.10-AI-CURRENT-LOOP",
+              "offer-J2.10-DI-DIGITAL",
+              "offer-J2.11-AI-MCU-UNCONDITIONED",
+              "offer-J2.12-AI-MCU-UNCONDITIONED",
+              "offer-J2.13-AI-MCU-UNCONDITIONED",
+              "offer-J2.14-DO-PULSE",
+              "offer-J2.15-PS-SIGNAL-RETURN",
+              "offer-J2.16-PI-CAN-H",
+              "offer-J2.17-PI-CAN-L",
+              "offer-J2.18-PS-POWER-IN",
+              "offer-J2.19-SP-NOT-CONNECTED",
+              "offer-J2.20-PS-SUPPLY-RAIL",
+              "offer-J2.21-PS-RETURN",
+              "offer-J2.22-PS-POWER-IN",
+              "offer-J2.23-PS-RETURN",
+              "offer-group-was",
+              "offer-group-can"
+            ],
+            "request_ids": [
+              "request-supply-J2.18",
+              "request-supply-J2.22"
+            ],
+            "conditions": "Assembly alternatives require the documented driver population and jumper selection. Other per-pin alternatives, optional CAN population, kickout modes, current limits and concurrent resources remain conditional. Dedicated input pin18 is ready without modification. To source from board input pin22, solder the two supply pads described by the readme. Fit Danfoss Us jumper. Optional population U3, H22, R10. Optional population U17 transceiver and D5 protection device. JP2 controls 120 ohm termination. Physical CAN pins alone do not establish installed CAN capability. Pin10 remote, voltage pressure and current-loop pressure modes share one field connection and require jumper selection. On-board motor current sensing is separate and requires the current sensor supply path. Select Speed+ pullup to 5V2 or +12v_board and Speed- ground connection using headers/solder jumpers. Exact default population/configuration was not independently established. H2 joins external A12B/A12, H5 joins A13B/A13, H15 joins A14B/A14.",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "readme"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "steering-assembly",
+              "profile_ids": [
+                "cytron-steering",
+                "danfoss-steering"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "agopengps-aio-v4.5-micro",
@@ -1565,7 +2173,615 @@
             "readme"
           ]
         }
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-J2.1-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.1",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Published supply label. Available assembly current and tolerance remain unknown.",
+                "source_ids": [
+                  "pinout"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal 5 V wheel-angle sensor supply from MC7805CTG regulator. Assembly-level available current is unspecified."
+          },
+          {
+            "id": "offer-J2.2-AI-DIFFERENTIAL",
+            "capability": "AI-DIFFERENTIAL",
+            "endpoint": "J2.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "WAS high/signal input through 1.5 kohm filter resistor to ADS1115 AIN0, with 10 nF filtering and Schottky clamp to WAS supply. The pinout label uses 5V High."
+          },
+          {
+            "id": "offer-J2.3-AI-DIFFERENTIAL",
+            "capability": "AI-DIFFERENTIAL",
+            "endpoint": "J2.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "WAS low/reference input through 1.5 kohm filter resistor to ADS1115 AIN1, with 10 nF filtering and ground clamp. Can support differential WAS measurement. The pinout label uses 5V Low."
+          },
+          {
+            "id": "offer-J2.4-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common board ground, shared with pins 21 and 23."
+          },
+          {
+            "id": "offer-J2.5-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.5",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Cytron MD13S MA motor output when fitted. Also selected as Danfoss signal output through the Danfoss Us jumper and TC4427 stage. Shared alternatives require assembly/configuration selection."
+          },
+          {
+            "id": "offer-J2.6-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.6",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Cytron MD13S MB motor output when fitted. JPG labels LOCK/RIGHT. Exact v4.5 schematics connect this pin to RIGHT. Additional LOCK interpretation remains unresolved."
+          },
+          {
+            "id": "offer-J2.7-DO-HIGH-SIDE",
+            "capability": "DO-HIGH-SIDE",
+            "endpoint": "J2.7",
+            "parameters": [
+              {
+                "name": "current",
+                "value": 4,
+                "unit": "A",
+                "kind": "continuous-source-claim",
+                "conditions": "Source release-note design claim. Assembly population, thermal environment and connector rating are outside this statement.",
+                "source_ids": [
+                  "readme"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "High-side output from +12v_board through IRF5305PBF circuit, controlled by PWM2. Intended engage 6/2 circuit. Shared with Danfoss driver supply."
+          },
+          {
+            "id": "offer-J2.8-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J2.8",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupler input, diode-protected field path, with 270 ohm resistor from 5V2 to opto LED. The on-board button closes the field side to ground. Field switch to common ground is shown by this circuit."
+          },
+          {
+            "id": "offer-J2.9-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J2.9",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupler input with the same 5V2/270 ohm field-side bias and grounding switch arrangement as steer input."
+          },
+          {
+            "id": "offer-J2.10-AI-VOLTAGE",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Shared remote/kickout or pressure/current-loop sensor connection. Select remote jumper for switch input, pressure jumper for documented 0-5 V sensor input, or pressure plus 4-20ma jumpers for documented 4-20 mA sensor. Current-sense kickout uses on-board Cytron supply current path separately."
+          },
+          {
+            "id": "offer-J2.10-AI-CURRENT-LOOP",
+            "capability": "AI-CURRENT-LOOP",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Shared remote/kickout or pressure/current-loop sensor connection. Select remote jumper for switch input, pressure jumper for documented 0-5 V sensor input, or pressure plus 4-20ma jumpers for documented 4-20 mA sensor. Current-sense kickout uses on-board Cytron supply current path separately."
+          },
+          {
+            "id": "offer-J2.10-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Shared remote/kickout or pressure/current-loop sensor connection. Select remote jumper for switch input, pressure jumper for documented 0-5 V sensor input, or pressure plus 4-20ma jumpers for documented 4-20 mA sensor. Current-sense kickout uses on-board Cytron supply current path separately."
+          },
+          {
+            "id": "offer-J2.11-AI-MCU-UNCONDITIONED",
+            "capability": "AI-MCU-UNCONDITIONED",
+            "endpoint": "J2.11",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Header/jumper connects external A12B to internal A12 (Teensy pin 26). Direct MCU-linked expansion path. Board source establishes no external voltage tolerance or general-purpose industrial input conditioning."
+          },
+          {
+            "id": "offer-J2.12-AI-MCU-UNCONDITIONED",
+            "capability": "AI-MCU-UNCONDITIONED",
+            "endpoint": "J2.12",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Header/jumper connects external A13B to internal A13 (Teensy pin 27). Direct MCU-linked expansion path. Electrical limits unspecified in board evidence."
+          },
+          {
+            "id": "offer-J2.13-AI-MCU-UNCONDITIONED",
+            "capability": "AI-MCU-UNCONDITIONED",
+            "endpoint": "J2.13",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Header/jumper connects external A14B to internal A14 (Teensy pin 38). Direct MCU-linked expansion path. Electrical limits unspecified in board evidence."
+          },
+          {
+            "id": "offer-J2.14-DO-PULSE",
+            "capability": "DO-PULSE",
+            "endpoint": "J2.14",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupler transistor output through series resistors. Speed+ pullup selection provides 5V2 or +12v_board via 2.2 kohm resistor. Header/solder-jumper configuration matters."
+          },
+          {
+            "id": "offer-J2.15-PS-SIGNAL-RETURN",
+            "capability": "PS-SIGNAL-RETURN",
+            "endpoint": "J2.15",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Other side of speed optocoupler transistor through protection diode. Can be grounded by Speed- header/solder-jumper. This pin pair forms the speed-pulse output circuit."
+          },
+          {
+            "id": "offer-J2.16-PI-CAN-H",
+            "capability": "PI-CAN-H",
+            "endpoint": "J2.16",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "CAN high from MCP2562-E/SN transceiver. Shared CAN1 bus with pin17. Optional 120 ohm termination through JP2."
+          },
+          {
+            "id": "offer-J2.17-PI-CAN-L",
+            "capability": "PI-CAN-L",
+            "endpoint": "J2.17",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "CAN low from MCP2562-E/SN transceiver, paired with pin16. CAN hardware population is optional."
+          },
+          {
+            "id": "offer-J2.18-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J2.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Dedicated alternative Cytron power input. Standard uses CYTRON_AUX, Micro uses Cytron_PWR net name. Routes to motor supply through configured board wiring/current sense."
+          },
+          {
+            "id": "offer-J2.19-SP-NOT-CONNECTED",
+            "capability": "SP-NOT-CONNECTED",
+            "endpoint": "J2.19",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "JPG has an unlabeled leader. Both exact schematics mark J2 pin19 with a no-connect cross."
+          },
+          {
+            "id": "offer-J2.20-PS-SUPPLY-RAIL",
+            "capability": "PS-SUPPLY-RAIL",
+            "endpoint": "J2.20",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Board rail after the input protection path, exposed at field connector. Nominal +12 V label. No assembly current rating established."
+          },
+          {
+            "id": "offer-J2.21-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.21",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common ground with pins4 and23."
+          },
+          {
+            "id": "offer-J2.22-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J2.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal +12 V board power input. Micro readme explicitly requires installing a Mini ATO blade fuse. Supported supply range and fuse size remain unspecified in inspected evidence."
+          },
+          {
+            "id": "offer-J2.23-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.23",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common ground with pins4 and21."
+          },
+          {
+            "id": "offer-group-was",
+            "capability": "GP-WAS",
+            "endpoint": "J2.group.was",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.1",
+                "J2.2",
+                "J2.3",
+                "J2.4"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Wheel-angle sensor supply, differential signal pair and common return. Input limits and full sensor compatibility require qualification."
+          },
+          {
+            "id": "offer-group-steering-motor",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.steering-motor",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.5",
+                "J2.6"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "readme"
+            ],
+            "conditions": "Cytron MD13S assembly selected and fitted. Shared Danfoss alternatives and input power configuration must be resolved. Assembly current limit unknown."
+          },
+          {
+            "id": "offer-group-can",
+            "capability": "PI-CAN",
+            "endpoint": "J2.group.can",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.16",
+                "J2.17"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "readme"
+            ],
+            "conditions": "Requires optional CAN transceiver/protection population and termination selection."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-supply-J2.18",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          },
+          {
+            "id": "request-supply-J2.22",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "cytron-steering",
+            "label": "Cytron steering assembly",
+            "offer_ids": [
+              "offer-J2.1-PS-SUPPLY-OUT",
+              "offer-J2.2-AI-DIFFERENTIAL",
+              "offer-J2.3-AI-DIFFERENTIAL",
+              "offer-J2.4-PS-RETURN",
+              "offer-J2.5-DO-MODE-DEPENDENT",
+              "offer-J2.6-DO-MODE-DEPENDENT",
+              "offer-J2.7-DO-HIGH-SIDE",
+              "offer-J2.8-DI-DIGITAL",
+              "offer-J2.9-DI-DIGITAL",
+              "offer-J2.10-AI-VOLTAGE",
+              "offer-J2.10-AI-CURRENT-LOOP",
+              "offer-J2.10-DI-DIGITAL",
+              "offer-J2.11-AI-MCU-UNCONDITIONED",
+              "offer-J2.12-AI-MCU-UNCONDITIONED",
+              "offer-J2.13-AI-MCU-UNCONDITIONED",
+              "offer-J2.14-DO-PULSE",
+              "offer-J2.15-PS-SIGNAL-RETURN",
+              "offer-J2.16-PI-CAN-H",
+              "offer-J2.17-PI-CAN-L",
+              "offer-J2.18-PS-POWER-IN",
+              "offer-J2.19-SP-NOT-CONNECTED",
+              "offer-J2.20-PS-SUPPLY-RAIL",
+              "offer-J2.21-PS-RETURN",
+              "offer-J2.22-PS-POWER-IN",
+              "offer-J2.23-PS-RETURN",
+              "offer-group-was",
+              "offer-group-steering-motor",
+              "offer-group-can"
+            ],
+            "request_ids": [
+              "request-supply-J2.18",
+              "request-supply-J2.22"
+            ],
+            "conditions": "Assembly alternatives require the documented driver population and jumper selection. Other per-pin alternatives, optional CAN population, kickout modes, current limits and concurrent resources remain conditional. Wire Pwr to 12V power for Cytron for fuse-protected battery input, or Pwr to Pin18 Alt Cytron Power for dedicated alternative input. Install Mini ATO blade fuse. Fit Danfoss and Danfoss Us jumpers. Optional population U14, H21, H22, R43. Optional population U17 transceiver and D5 protection device. JP2 controls 120 ohm termination. Physical CAN pins alone do not establish installed CAN capability. Pin10 remote, voltage pressure and current-loop pressure modes share one field connection and require jumper selection. On-board motor current sensing is separate and requires the current sensor supply path. Select Speed+ pullup to 5V2 or +12v_board and Speed- ground connection using headers/solder jumpers. Exact default population/configuration was not independently established. H2 joins external A12B/A12, H6 joins A13B/A13, H15 joins A14B/A14.",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "readme"
+            ],
+            "evidence_status": "unknown"
+          },
+          {
+            "id": "danfoss-steering",
+            "label": "Danfoss steering assembly",
+            "offer_ids": [
+              "offer-J2.1-PS-SUPPLY-OUT",
+              "offer-J2.2-AI-DIFFERENTIAL",
+              "offer-J2.3-AI-DIFFERENTIAL",
+              "offer-J2.4-PS-RETURN",
+              "offer-J2.5-DO-MODE-DEPENDENT",
+              "offer-J2.6-DO-MODE-DEPENDENT",
+              "offer-J2.7-DO-HIGH-SIDE",
+              "offer-J2.8-DI-DIGITAL",
+              "offer-J2.9-DI-DIGITAL",
+              "offer-J2.10-AI-VOLTAGE",
+              "offer-J2.10-AI-CURRENT-LOOP",
+              "offer-J2.10-DI-DIGITAL",
+              "offer-J2.11-AI-MCU-UNCONDITIONED",
+              "offer-J2.12-AI-MCU-UNCONDITIONED",
+              "offer-J2.13-AI-MCU-UNCONDITIONED",
+              "offer-J2.14-DO-PULSE",
+              "offer-J2.15-PS-SIGNAL-RETURN",
+              "offer-J2.16-PI-CAN-H",
+              "offer-J2.17-PI-CAN-L",
+              "offer-J2.18-PS-POWER-IN",
+              "offer-J2.19-SP-NOT-CONNECTED",
+              "offer-J2.20-PS-SUPPLY-RAIL",
+              "offer-J2.21-PS-RETURN",
+              "offer-J2.22-PS-POWER-IN",
+              "offer-J2.23-PS-RETURN",
+              "offer-group-was",
+              "offer-group-can"
+            ],
+            "request_ids": [
+              "request-supply-J2.18",
+              "request-supply-J2.22"
+            ],
+            "conditions": "Assembly alternatives require the documented driver population and jumper selection. Other per-pin alternatives, optional CAN population, kickout modes, current limits and concurrent resources remain conditional. Wire Pwr to 12V power for Cytron for fuse-protected battery input, or Pwr to Pin18 Alt Cytron Power for dedicated alternative input. Install Mini ATO blade fuse. Fit Danfoss and Danfoss Us jumpers. Optional population U14, H21, H22, R43. Optional population U17 transceiver and D5 protection device. JP2 controls 120 ohm termination. Physical CAN pins alone do not establish installed CAN capability. Pin10 remote, voltage pressure and current-loop pressure modes share one field connection and require jumper selection. On-board motor current sensing is separate and requires the current sensor supply path. Select Speed+ pullup to 5V2 or +12v_board and Speed- ground connection using headers/solder jumpers. Exact default population/configuration was not independently established. H2 joins external A12B/A12, H6 joins A13B/A13, H15 joins A14B/A14.",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "readme"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "steering-assembly",
+              "profile_ids": [
+                "cytron-steering",
+                "danfoss-steering"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "agopengps-rate-rc15",
@@ -2824,7 +4040,832 @@
             "pinout"
           ]
         }
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-J2.1-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J2.1",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Rate-valve motor bridge terminal, paired with the other terminal of the same M1/M2 group. DRV8870 output in schematic."
+          },
+          {
+            "id": "offer-J2.2-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.2",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.3-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.3",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.4-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.4",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.5-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.5",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.6-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.6",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.7-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.7",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.8-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.8",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.9-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J2.9",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Rate-valve motor bridge terminal, paired with the other terminal of the same M1/M2 group. DRV8870 output in schematic."
+          },
+          {
+            "id": "offer-J2.10-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J2.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Published flow/rpm input supports up to12V signal. Schematic shows optocoupler input and2.7kohm series resistance. Exact pulse frequency/current thresholds unspecified."
+          },
+          {
+            "id": "offer-J2.11-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J2.11",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Published flow/rpm input supports up to12V signal. Schematic shows optocoupler input and2.7kohm series resistance. Exact pulse frequency/current thresholds unspecified."
+          },
+          {
+            "id": "offer-J2.12-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J2.12",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Common ground. Required signal/power reference."
+          },
+          {
+            "id": "offer-J2.13-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.13",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Published supply label. Available assembly current and tolerance remain unknown.",
+                "source_ids": [
+                  "pinout"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Nominal5V sensor supply. Assembly current capability unspecified."
+          },
+          {
+            "id": "offer-J2.14-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.14",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.15-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.15",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.16-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J2.16",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Rate-valve motor bridge terminal, paired with the other terminal of the same M1/M2 group. DRV8870 output in schematic."
+          },
+          {
+            "id": "offer-J2.17-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J2.17",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Rate-valve motor bridge terminal, paired with the other terminal of the same M1/M2 group. DRV8870 output in schematic."
+          },
+          {
+            "id": "offer-J2.18-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J2.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Nominal12V supply. Installation specifies a10-15A mini-fuse. Fuse recommendation does not establish usable output current."
+          },
+          {
+            "id": "offer-J2.19-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.19",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.20-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.20",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.21-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.21",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.22-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.22",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-J2.23-DO-MODE-DEPENDENT",
+            "capability": "DO-MODE-DEPENDENT",
+            "endpoint": "J2.23",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "Section driver terminal. Mode determines single-ended section label or one terminal of a reversing valve pair. Shares one DRV8870 with the companion A/B terminal."
+          },
+          {
+            "id": "offer-group-S1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.2",
+                "J2.3"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-S2",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.4",
+                "J2.5"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-S3",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S3",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.6",
+                "J2.7"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-S4",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S4",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.8",
+                "J2.14"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-S5",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S5",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.15",
+                "J2.21"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-S6",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S6",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.22",
+                "J2.23"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-S7",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.S7",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.19",
+                "J2.20"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-M1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.M1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.16",
+                "J2.17"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-M2",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J2.group.M2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J2.1",
+                "J2.9"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-supply-J2.18",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J2.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "pinout",
+              "schematic",
+              "installation"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "single-sections",
+            "label": "Published single-section allocation",
+            "offer_ids": [
+              "offer-J2.1-DO-MOTOR-TERMINAL",
+              "offer-J2.2-DO-MODE-DEPENDENT",
+              "offer-J2.3-DO-MODE-DEPENDENT",
+              "offer-J2.4-DO-MODE-DEPENDENT",
+              "offer-J2.5-DO-MODE-DEPENDENT",
+              "offer-J2.6-DO-MODE-DEPENDENT",
+              "offer-J2.7-DO-MODE-DEPENDENT",
+              "offer-J2.8-DO-MODE-DEPENDENT",
+              "offer-J2.9-DO-MOTOR-TERMINAL",
+              "offer-J2.10-DI-PULSE",
+              "offer-J2.11-DI-PULSE",
+              "offer-J2.12-PS-RETURN",
+              "offer-J2.13-PS-SUPPLY-OUT",
+              "offer-J2.14-DO-MODE-DEPENDENT",
+              "offer-J2.15-DO-MODE-DEPENDENT",
+              "offer-J2.16-DO-MOTOR-TERMINAL",
+              "offer-J2.17-DO-MOTOR-TERMINAL",
+              "offer-J2.18-PS-POWER-IN",
+              "offer-J2.19-DO-MODE-DEPENDENT",
+              "offer-J2.20-DO-MODE-DEPENDENT",
+              "offer-J2.21-DO-MODE-DEPENDENT",
+              "offer-J2.22-DO-MODE-DEPENDENT",
+              "offer-J2.23-DO-MODE-DEPENDENT",
+              "offer-group-M1",
+              "offer-group-M2"
+            ],
+            "request_ids": [
+              "request-supply-J2.18"
+            ],
+            "conditions": "Published allocation of the same shared driver terminals. Complete concurrent assembly feasibility remains unqualified. Reviewed case5 handles eight logical section states with one DRV/input pair per logical relay. The single-acting branch retains one driver per section. Optional spare motor driver for relay8 applies when SensorCount==1 and PCB_Type==0. This differs from the14-single published pinout. Treat14-single as documented hardware allocation pending a matching firmware implementation.",
+            "source_ids": [
+              "pinout",
+              "installation",
+              "schematic"
+            ],
+            "evidence_status": "unknown"
+          },
+          {
+            "id": "paired-sections",
+            "label": "Published paired reversing-section allocation",
+            "offer_ids": [
+              "offer-J2.1-DO-MOTOR-TERMINAL",
+              "offer-J2.2-DO-MODE-DEPENDENT",
+              "offer-J2.3-DO-MODE-DEPENDENT",
+              "offer-J2.4-DO-MODE-DEPENDENT",
+              "offer-J2.5-DO-MODE-DEPENDENT",
+              "offer-J2.6-DO-MODE-DEPENDENT",
+              "offer-J2.7-DO-MODE-DEPENDENT",
+              "offer-J2.8-DO-MODE-DEPENDENT",
+              "offer-J2.9-DO-MOTOR-TERMINAL",
+              "offer-J2.10-DI-PULSE",
+              "offer-J2.11-DI-PULSE",
+              "offer-J2.12-PS-RETURN",
+              "offer-J2.13-PS-SUPPLY-OUT",
+              "offer-J2.14-DO-MODE-DEPENDENT",
+              "offer-J2.15-DO-MODE-DEPENDENT",
+              "offer-J2.16-DO-MOTOR-TERMINAL",
+              "offer-J2.17-DO-MOTOR-TERMINAL",
+              "offer-J2.18-PS-POWER-IN",
+              "offer-J2.19-DO-MODE-DEPENDENT",
+              "offer-J2.20-DO-MODE-DEPENDENT",
+              "offer-J2.21-DO-MODE-DEPENDENT",
+              "offer-J2.22-DO-MODE-DEPENDENT",
+              "offer-J2.23-DO-MODE-DEPENDENT",
+              "offer-group-S1",
+              "offer-group-S2",
+              "offer-group-S3",
+              "offer-group-S4",
+              "offer-group-S5",
+              "offer-group-S6",
+              "offer-group-S7",
+              "offer-group-M1",
+              "offer-group-M2"
+            ],
+            "request_ids": [
+              "request-supply-J2.18"
+            ],
+            "conditions": "Published allocation of the same shared driver terminals. Complete concurrent assembly feasibility remains unqualified. Reviewed case5 handles eight logical section states with one DRV/input pair per logical relay. The single-acting branch retains one driver per section. Optional spare motor driver for relay8 applies when SensorCount==1 and PCB_Type==0. This differs from the14-single published pinout. Treat14-single as documented hardware allocation pending a matching firmware implementation.",
+            "source_ids": [
+              "pinout",
+              "installation",
+              "schematic"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "section-driver-mode",
+              "profile_ids": [
+                "single-sections",
+                "paired-sections"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "agopengps-rate-rc11-2",
@@ -3750,7 +5791,685 @@
             "schematic"
           ]
         }
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-J12.1-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J12.1",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Rate motor driver terminal. External motor driver required by the corresponding internal DIR/PWM interfaces and depicted dual-motor assembly. Published connector map establishes terminal assignment. Board assembly current unspecified."
+          },
+          {
+            "id": "offer-J12.2-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.2",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.3-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.3",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.4-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.4",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.5-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.5",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.6-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.6",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.7-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.7",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.8-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.8",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.9-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J12.9",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Rate motor driver terminal. External motor driver required by the corresponding internal DIR/PWM interfaces and depicted dual-motor assembly. Published connector map establishes terminal assignment. Board assembly current unspecified."
+          },
+          {
+            "id": "offer-J12.10-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J12.10",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Published supply label. Available assembly current and tolerance remain unknown.",
+                "source_ids": [
+                  "config"
+                ]
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal5V sensor supply(+5VA). Assembly current limit unspecified."
+          },
+          {
+            "id": "offer-J12.11-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J12.11",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupled sensor input. Field side is biased from+5VA through270ohm resistor and opto LED, with series1N5819 diode to field signal. A sensor that pulls the signal low/ground completes the documented sensing path. External input voltage/frequency limits are unspecified by inspected RC11 sources."
+          },
+          {
+            "id": "offer-J12.12-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J12.12",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupled sensor input. Field side is biased from+5VA through270ohm resistor and opto LED, with series1N5819 diode to field signal. A sensor that pulls the signal low/ground completes the documented sensing path. External input voltage/frequency limits are unspecified by inspected RC11 sources."
+          },
+          {
+            "id": "offer-J12.13-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J12.13",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Optocoupled input biased by+5V through270ohm and opto LED, with series1N5819 diode to field work-switch lead. Ground-switching contact arrangement follows circuit topology. Input voltage rating unspecified."
+          },
+          {
+            "id": "offer-J12.14-AI-VOLTAGE",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "J12.14",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "One pressure-signal input. J17 selects12V-sensor divider branch or5V-sensor divider branch. Input then passes clamp/buffer/filter stages to Teensy pressure input. Correct jumper setting required for connected sensor range."
+          },
+          {
+            "id": "offer-J12.15-DO-POWERED-CHANGEOVER",
+            "capability": "DO-POWERED-CHANGEOVER",
+            "endpoint": "J12.15",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Relay SPDT common output. The two throws are hardwired to board+12V andGND in the source schematic. This is a powered12V/GND switching output, compatible equipment needs must account for both commanded states."
+          },
+          {
+            "id": "offer-J12.16-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J12.16",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Rate motor driver terminal. External motor driver required by the corresponding internal DIR/PWM interfaces and depicted dual-motor assembly. Published connector map establishes terminal assignment. Board assembly current unspecified."
+          },
+          {
+            "id": "offer-J12.17-DO-MOTOR-TERMINAL",
+            "capability": "DO-MOTOR-TERMINAL",
+            "endpoint": "J12.17",
+            "parameters": [
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Full board assembly limit requires connector, driver, copper, thermal and simultaneous-load evidence.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Rate motor driver terminal. External motor driver required by the corresponding internal DIR/PWM interfaces and depicted dual-motor assembly. Published connector map establishes terminal assignment. Board assembly current unspecified."
+          },
+          {
+            "id": "offer-J12.18-PI-CAN-L",
+            "capability": "PI-CAN-L",
+            "endpoint": "J12.18",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Physical CAN bus connection through MCP2562-E/P transceiver. CAN High andLow share one bus. J18 provides selectable120ohm termination. Population and termination must match assembly/network."
+          },
+          {
+            "id": "offer-J12.19-PI-CAN-H",
+            "capability": "PI-CAN-H",
+            "endpoint": "J12.19",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Physical CAN bus connection through MCP2562-E/P transceiver. CAN High andLow share one bus. J18 provides selectable120ohm termination. Population and termination must match assembly/network."
+          },
+          {
+            "id": "offer-J12.20-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J12.20",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common board ground, shared pins20/21."
+          },
+          {
+            "id": "offer-J12.21-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J12.21",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Common board ground, shared pins20/21."
+          },
+          {
+            "id": "offer-J12.22-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J12.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal12V input, pins22/23 share12V_In. No input range or assembly current rating established."
+          },
+          {
+            "id": "offer-J12.23-PS-POWER-IN",
+            "capability": "PS-POWER-IN",
+            "endpoint": "J12.23",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "Nominal12V input, pins22/23 share12V_In. No input range or assembly current rating established."
+          },
+          {
+            "id": "offer-group-M1",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J12.group.M1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J12.1",
+                "J12.9"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-M2",
+            "capability": "GP-H-BRIDGE",
+            "endpoint": "J12.group.M2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J12.16",
+                "J12.17"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pinout"
+            ],
+            "conditions": "Paired motor mode with appropriate driver assembly and matching firmware. Shared outputs consume this whole pair. Assembly continuous current remains unknown."
+          },
+          {
+            "id": "offer-group-can",
+            "capability": "PI-CAN",
+            "endpoint": "J12.group.can",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J12.18",
+                "J12.19"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Requires CAN assembly and termination review."
+          }
+        ],
+        "requests": [
+          {
+            "id": "request-supply-J12.22",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J12.22",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          },
+          {
+            "id": "request-supply-J12.23",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J12.23",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [
+              {
+                "name": "supply_voltage",
+                "minimum": null,
+                "maximum": null,
+                "unit": "V",
+                "mode": "unknown",
+                "conditions": "Complete permitted input window requires assembly qualification.",
+                "source_ids": []
+              }
+            ],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "conditions": "External source must supply this board power input in the selected assembly and harness configuration. Full operating envelope and concurrent load remain unresolved."
+          }
+        ],
+        "operating_profiles": [
+          {
+            "id": "pressure-5v-branch",
+            "label": "5 V sensor pressure scaling branch",
+            "offer_ids": [
+              "offer-J12.1-DO-MOTOR-TERMINAL",
+              "offer-J12.2-DO-POWERED-CHANGEOVER",
+              "offer-J12.3-DO-POWERED-CHANGEOVER",
+              "offer-J12.4-DO-POWERED-CHANGEOVER",
+              "offer-J12.5-DO-POWERED-CHANGEOVER",
+              "offer-J12.6-DO-POWERED-CHANGEOVER",
+              "offer-J12.7-DO-POWERED-CHANGEOVER",
+              "offer-J12.8-DO-POWERED-CHANGEOVER",
+              "offer-J12.9-DO-MOTOR-TERMINAL",
+              "offer-J12.10-PS-SUPPLY-OUT",
+              "offer-J12.11-DI-PULSE",
+              "offer-J12.12-DI-PULSE",
+              "offer-J12.13-DI-DIGITAL",
+              "offer-J12.14-AI-VOLTAGE",
+              "offer-J12.15-DO-POWERED-CHANGEOVER",
+              "offer-J12.16-DO-MOTOR-TERMINAL",
+              "offer-J12.17-DO-MOTOR-TERMINAL",
+              "offer-J12.18-PI-CAN-L",
+              "offer-J12.19-PI-CAN-H",
+              "offer-J12.20-PS-RETURN",
+              "offer-J12.21-PS-RETURN",
+              "offer-J12.22-PS-POWER-IN",
+              "offer-J12.23-PS-POWER-IN",
+              "offer-group-M1",
+              "offer-group-M2",
+              "offer-group-can"
+            ],
+            "request_ids": [
+              "request-supply-J12.22",
+              "request-supply-J12.23"
+            ],
+            "conditions": "J17 selects one pressure scaling branch. The field operating signal window, installed motor driver and relay load envelope require qualification.",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "evidence_status": "unknown"
+          },
+          {
+            "id": "pressure-12v-branch",
+            "label": "12 V sensor pressure scaling branch",
+            "offer_ids": [
+              "offer-J12.1-DO-MOTOR-TERMINAL",
+              "offer-J12.2-DO-POWERED-CHANGEOVER",
+              "offer-J12.3-DO-POWERED-CHANGEOVER",
+              "offer-J12.4-DO-POWERED-CHANGEOVER",
+              "offer-J12.5-DO-POWERED-CHANGEOVER",
+              "offer-J12.6-DO-POWERED-CHANGEOVER",
+              "offer-J12.7-DO-POWERED-CHANGEOVER",
+              "offer-J12.8-DO-POWERED-CHANGEOVER",
+              "offer-J12.9-DO-MOTOR-TERMINAL",
+              "offer-J12.10-PS-SUPPLY-OUT",
+              "offer-J12.11-DI-PULSE",
+              "offer-J12.12-DI-PULSE",
+              "offer-J12.13-DI-DIGITAL",
+              "offer-J12.14-AI-VOLTAGE",
+              "offer-J12.15-DO-POWERED-CHANGEOVER",
+              "offer-J12.16-DO-MOTOR-TERMINAL",
+              "offer-J12.17-DO-MOTOR-TERMINAL",
+              "offer-J12.18-PI-CAN-L",
+              "offer-J12.19-PI-CAN-H",
+              "offer-J12.20-PS-RETURN",
+              "offer-J12.21-PS-RETURN",
+              "offer-J12.22-PS-POWER-IN",
+              "offer-J12.23-PS-POWER-IN",
+              "offer-group-M1",
+              "offer-group-M2",
+              "offer-group-can"
+            ],
+            "request_ids": [
+              "request-supply-J12.22",
+              "request-supply-J12.23"
+            ],
+            "conditions": "J17 selects one pressure scaling branch. The field operating signal window, installed motor driver and relay load envelope require qualification.",
+            "source_ids": [
+              "config",
+              "pinout",
+              "schematic"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [
+            {
+              "id": "pressure-scaling",
+              "profile_ids": [
+                "pressure-5v-branch",
+                "pressure-12v-branch"
+              ],
+              "max_selected": 1
+            }
+          ],
+          "shared_resources": []
+        }
+      }
     },
     {
       "id": "agopengps-rate-rc12-3",
@@ -5216,7 +7935,1206 @@
         "47 connector positions reviewed across five connectors. Logical channel capacity and physical contact count describe different resources.",
         "Source PDF has no extractable text. Connector symbols and circuit paths visually inspected at enlarged resolution. J7 connections cross-checked against native PCB nets. Physical connector orientation remains open.",
         "Continuous current, simultaneous budgets, sensor input windows and exact external module populations remain unqualified."
-      ]
+      ],
+      "capability_contract": {
+        "schema_version": 1,
+        "offers": [
+          {
+            "id": "offer-J6.1-AI-VOLTAGE",
+            "capability": "AI-VOLTAGE",
+            "endpoint": "J6.1",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Field pressure input feeds selectable divider/bypass, 470 ohm series filtering and BAT42 clamps ahead of Nano pressure input. J3 selects the source-labeled 12 V sensor divider or 5 V sensor branch. Full valid input window and calibration remain unqualified."
+          },
+          {
+            "id": "offer-J6.2-DI-DIGITAL",
+            "capability": "DI-DIGITAL",
+            "endpoint": "J6.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "PC817 optocoupler LED is supplied from +5 V through 270 ohms, with field-side diode path to WorkSwitch. Ground-sinking switch interface. Absolute input voltage limits remain unknown."
+          },
+          {
+            "id": "offer-J6.3-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J6.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "PC817 LED field path through diode to Flow Sensor1, fed from +5 V through 270 ohms. A sinking pulse output is required for this path. Pulse-width/frequency envelope and external voltage tolerance remain unqualified."
+          },
+          {
+            "id": "offer-J6.4-DI-PULSE",
+            "capability": "DI-PULSE",
+            "endpoint": "J6.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "PC817 LED field path through diode to Flow Sensor2, fed from +5 V through 270 ohms. A sinking pulse output is required for this path. Pulse-width/frequency envelope and external voltage tolerance remain unqualified."
+          },
+          {
+            "id": "offer-J6.5-PS-SUPPLY-RAIL",
+            "capability": "PS-SUPPLY-RAIL",
+            "endpoint": "J6.5",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review."
+          },
+          {
+            "id": "offer-J6.6-PS-SUPPLY-RAIL",
+            "capability": "PS-SUPPLY-RAIL",
+            "endpoint": "J6.6",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review."
+          },
+          {
+            "id": "offer-J6.7-PS-SUPPLY-RAIL",
+            "capability": "PS-SUPPLY-RAIL",
+            "endpoint": "J6.7",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review."
+          },
+          {
+            "id": "offer-J6.8-PS-SUPPLY-RAIL",
+            "capability": "PS-SUPPLY-RAIL",
+            "endpoint": "J6.8",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 12,
+                "unit": "V",
+                "kind": "nominal-rail-label",
+                "conditions": "Schematic rail label. Operating window and available load current remain unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +12 V distribution rail connected to regulator input through D2. These four contacts share one rail. Input/feed direction and complete harness power arrangement require installation review."
+          },
+          {
+            "id": "offer-J6.9-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.9",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common ground return shared with board and field circuits."
+          },
+          {
+            "id": "offer-J6.10-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.10",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common ground return shared with board and field circuits."
+          },
+          {
+            "id": "offer-J6.11-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.11",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common ground return shared with board and field circuits."
+          },
+          {
+            "id": "offer-J6.12-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J6.12",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common ground return shared with board and field circuits."
+          },
+          {
+            "id": "offer-J6.13-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J6.13",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Schematic supply rail. Tolerance and current budget require qualification.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +5 V regulator rail for sensor/accessory excitation. Full available output current remains unspecified at assembly scope."
+          },
+          {
+            "id": "offer-J6.14-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J6.14",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Schematic supply rail. Tolerance and current budget require qualification.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +5 V regulator rail for sensor/accessory excitation. Full available output current remains unspecified at assembly scope."
+          },
+          {
+            "id": "offer-J7.1-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J7.1",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common board ground supplied to external relay electronics."
+          },
+          {
+            "id": "offer-J7.2-PS-RETURN",
+            "capability": "PS-RETURN",
+            "endpoint": "J7.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common board ground supplied to external relay electronics."
+          },
+          {
+            "id": "offer-J7.3-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.3",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB0 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.4-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.4",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA7 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.5-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.5",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB1 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.6-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.6",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA6 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.7-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.7",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB2 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.8-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.8",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA5 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.9-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.9",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB3 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.10-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.10",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA4 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.11-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.11",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB4 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.12-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.12",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA3 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.13-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.13",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB5 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.14-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.14",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA2 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.15-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.15",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB6 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.16-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.16",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA1 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.17-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.17",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPB7 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.18-IO-LOGIC",
+            "capability": "IO-LOGIC",
+            "endpoint": "J7.18",
+            "parameters": [
+              {
+                "name": "logic_supply_voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Expander VDD rail. This value describes the supply, while output-high/low thresholds and drive current remain unqualified.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "pcb"
+            ],
+            "conditions": "Direct U4 MCP23017 GPA0 connection. U4 VDD is +5 V. Intended external relay-module control, with firmware-dependent pin direction/polarity. Logic drive limits, external module trigger requirements and section-to-bit ordering require verification."
+          },
+          {
+            "id": "offer-J7.19-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J7.19",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Published rail label. Available current unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +5 V rail supplied to external relay electronics. Coil/module consumption and total current budget require the selected external module."
+          },
+          {
+            "id": "offer-J7.20-PS-SUPPLY-OUT",
+            "capability": "PS-SUPPLY-OUT",
+            "endpoint": "J7.20",
+            "parameters": [
+              {
+                "name": "voltage",
+                "value": 5,
+                "unit": "V",
+                "kind": "nominal",
+                "conditions": "Published rail label. Available current unknown.",
+                "source_ids": [
+                  "schematic"
+                ]
+              },
+              {
+                "name": "qualified_continuous_current",
+                "value": null,
+                "unit": "A",
+                "kind": "unknown",
+                "conditions": "Assembly, connector and simultaneous-load current limits remain unestablished.",
+                "source_ids": []
+              }
+            ],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Shared +5 V rail supplied to external relay electronics. Coil/module consumption and total current budget require the selected external module."
+          },
+          {
+            "id": "offer-J9.1-DO-DIRECTION-LOGIC",
+            "capability": "DO-DIRECTION-LOGIC",
+            "endpoint": "J9.1",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Nano direction signal for external motor driver1. Also exposed on J5 pin1."
+          },
+          {
+            "id": "offer-J9.2-DO-PWM-LOGIC",
+            "capability": "DO-PWM-LOGIC",
+            "endpoint": "J9.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Nano PWM signal for external motor driver1. Also exposed on J5 pin2. Output timing and voltage limits require exact controller/firmware qualification."
+          },
+          {
+            "id": "offer-J9.3-DO-DIRECTION-LOGIC",
+            "capability": "DO-DIRECTION-LOGIC",
+            "endpoint": "J9.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Nano direction signal for external motor driver2. Also exposed on J4 pin1."
+          },
+          {
+            "id": "offer-J9.4-DO-PWM-LOGIC",
+            "capability": "DO-PWM-LOGIC",
+            "endpoint": "J9.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Nano PWM signal for external motor driver2. Also exposed on J4 pin2. Output timing and voltage limits require exact controller/firmware qualification."
+          },
+          {
+            "id": "offer-J9.5-PS-SIGNAL-RETURN",
+            "capability": "PS-SIGNAL-RETURN",
+            "endpoint": "J9.5",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common signal ground for both motor-driver control channels."
+          },
+          {
+            "id": "offer-J5.1-DO-DIRECTION-LOGIC",
+            "capability": "DO-DIRECTION-LOGIC",
+            "endpoint": "J5.1",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Duplicate of J9 pin1. Consumes the same motor direction resource."
+          },
+          {
+            "id": "offer-J5.2-DO-PWM-LOGIC",
+            "capability": "DO-PWM-LOGIC",
+            "endpoint": "J5.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Duplicate of J9 pin2. Consumes the same PWM resource."
+          },
+          {
+            "id": "offer-J5.3-SP-NOT-CONNECTED",
+            "capability": "SP-NOT-CONNECTED",
+            "endpoint": "J5.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Source symbol marks this position unconnected."
+          },
+          {
+            "id": "offer-J5.4-PS-SIGNAL-RETURN",
+            "capability": "PS-SIGNAL-RETURN",
+            "endpoint": "J5.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common ground for external motor control."
+          },
+          {
+            "id": "offer-J4.1-DO-DIRECTION-LOGIC",
+            "capability": "DO-DIRECTION-LOGIC",
+            "endpoint": "J4.1",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Duplicate of J9 pin3. Consumes the same motor direction resource."
+          },
+          {
+            "id": "offer-J4.2-DO-PWM-LOGIC",
+            "capability": "DO-PWM-LOGIC",
+            "endpoint": "J4.2",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Duplicate of J9 pin4. Consumes the same PWM resource."
+          },
+          {
+            "id": "offer-J4.3-SP-NOT-CONNECTED",
+            "capability": "SP-NOT-CONNECTED",
+            "endpoint": "J4.3",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Source symbol marks this position unconnected."
+          },
+          {
+            "id": "offer-J4.4-PS-SIGNAL-RETURN",
+            "capability": "PS-SIGNAL-RETURN",
+            "endpoint": "J4.4",
+            "parameters": [],
+            "attributes": {},
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic"
+            ],
+            "conditions": "Common ground for external motor control."
+          },
+          {
+            "id": "offer-group-motor-control-1",
+            "capability": "GP-MOTOR-CONTROL",
+            "endpoint": "J9.group.motor-control-1",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J9.1",
+                "J9.2",
+                "J9.5"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "config"
+            ],
+            "conditions": "Direction, PWM and common return for one external motor driver. J5/J4 duplicate these logic resources. Motor power terminals and field load current belong to the selected external driver assembly."
+          },
+          {
+            "id": "offer-group-motor-control-2",
+            "capability": "GP-MOTOR-CONTROL",
+            "endpoint": "J9.group.motor-control-2",
+            "parameters": [],
+            "attributes": {
+              "member_contacts": [
+                "J9.3",
+                "J9.4",
+                "J9.5"
+              ]
+            },
+            "metrics": [],
+            "evidence_status": "source-reviewed",
+            "source_ids": [
+              "schematic",
+              "config"
+            ],
+            "conditions": "Direction, PWM and common return for one external motor driver. J5/J4 duplicate these logic resources. Motor power terminals and field load current belong to the selected external driver assembly."
+          }
+        ],
+        "requests": [],
+        "operating_profiles": [
+          {
+            "id": "documented-interfaces",
+            "label": "Documented interface inventory",
+            "offer_ids": [
+              "offer-J6.1-AI-VOLTAGE",
+              "offer-J6.2-DI-DIGITAL",
+              "offer-J6.3-DI-PULSE",
+              "offer-J6.4-DI-PULSE",
+              "offer-J6.5-PS-SUPPLY-RAIL",
+              "offer-J6.6-PS-SUPPLY-RAIL",
+              "offer-J6.7-PS-SUPPLY-RAIL",
+              "offer-J6.8-PS-SUPPLY-RAIL",
+              "offer-J6.9-PS-RETURN",
+              "offer-J6.10-PS-RETURN",
+              "offer-J6.11-PS-RETURN",
+              "offer-J6.12-PS-RETURN",
+              "offer-J6.13-PS-SUPPLY-OUT",
+              "offer-J6.14-PS-SUPPLY-OUT",
+              "offer-J7.1-PS-RETURN",
+              "offer-J7.2-PS-RETURN",
+              "offer-J7.3-IO-LOGIC",
+              "offer-J7.4-IO-LOGIC",
+              "offer-J7.5-IO-LOGIC",
+              "offer-J7.6-IO-LOGIC",
+              "offer-J7.7-IO-LOGIC",
+              "offer-J7.8-IO-LOGIC",
+              "offer-J7.9-IO-LOGIC",
+              "offer-J7.10-IO-LOGIC",
+              "offer-J7.11-IO-LOGIC",
+              "offer-J7.12-IO-LOGIC",
+              "offer-J7.13-IO-LOGIC",
+              "offer-J7.14-IO-LOGIC",
+              "offer-J7.15-IO-LOGIC",
+              "offer-J7.16-IO-LOGIC",
+              "offer-J7.17-IO-LOGIC",
+              "offer-J7.18-IO-LOGIC",
+              "offer-J7.19-PS-SUPPLY-OUT",
+              "offer-J7.20-PS-SUPPLY-OUT",
+              "offer-J9.1-DO-DIRECTION-LOGIC",
+              "offer-J9.2-DO-PWM-LOGIC",
+              "offer-J9.3-DO-DIRECTION-LOGIC",
+              "offer-J9.4-DO-PWM-LOGIC",
+              "offer-J9.5-PS-SIGNAL-RETURN",
+              "offer-J5.1-DO-DIRECTION-LOGIC",
+              "offer-J5.2-DO-PWM-LOGIC",
+              "offer-J5.3-SP-NOT-CONNECTED",
+              "offer-J5.4-PS-SIGNAL-RETURN",
+              "offer-J4.1-DO-DIRECTION-LOGIC",
+              "offer-J4.2-DO-PWM-LOGIC",
+              "offer-J4.3-SP-NOT-CONNECTED",
+              "offer-J4.4-PS-SIGNAL-RETURN",
+              "offer-group-motor-control-1",
+              "offer-group-motor-control-2"
+            ],
+            "request_ids": [],
+            "conditions": "Source inventory with unresolved external driver/relay assembly and installation choices. Simultaneous applicability of every observed function requires qualification.",
+            "source_ids": [
+              "schematic",
+              "config",
+              "pcb"
+            ],
+            "evidence_status": "unknown"
+          }
+        ],
+        "constraints": {
+          "exclusive_sets": [],
+          "shared_resources": []
+        }
+      }
     }
-  ]
+  ],
+  "contracts_schema_version": 1
 }
