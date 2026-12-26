@@ -109,6 +109,34 @@ class BoardConnectorTests(unittest.TestCase):
         self.assertEqual({p: labels[p] for p in expected}, expected)
         self.assertTrue(all(p['capabilities'] == ['IO-LOGIC'] for p in relay['pins'][2:18]))
 
+    def test_relaydriver_collection_preserves_reverse_bank_and_logic_boundary(self):
+        board = next(r for r in self.records if r['id'] == 'agopengps-relaydriver5-source-relaydriver1')
+        relay = board['auxiliary_connectors'][0]
+        labels = {p['pin']: p['label'] for p in relay['pins']}
+        self.assertEqual([labels[n] for n in range(3, 11)], [f'IO0_{n}' for n in range(7, -1, -1)])
+        self.assertEqual([labels[n] for n in range(11, 19)], [f'IO1_{n}' for n in range(8)])
+        self.assertTrue(all(p['capabilities'] == ['IO-LOGIC'] for p in relay['pins'][2:18]))
+        self.assertIn('RelayDriver1', board['version'])
+
+    def test_switchbox2_power_feeds_plus5v_and_vin_is_unconnected(self):
+        board = next(r for r in self.records if r['id'] == 'agopengps-switchbox2-source-20211126')
+        socket = {p['pin']: p for p in board['auxiliary_connectors'][0]['pins']}
+        self.assertEqual(socket[27]['capabilities'], ['PS-SUPPLY-OUT'])
+        self.assertEqual(socket[30]['capabilities'], ['SP-NOT-CONNECTED'])
+        voltage = board['connector']['pins'][0]['parameters'][0]
+        self.assertEqual(voltage['name'], 'supply_voltage')
+        self.assertIsNone(voltage['value'])
+
+    def test_standalone_autosteer_keeps_external_driver_and_source_net_mapping(self):
+        board = next(r for r in self.records if r['id'] == 'agopengps-diyautosteer-archive-20190530')
+        motor = board['connector']['pins']
+        self.assertEqual([p['label'] for p in motor], ['Dir1', 'PWM1', 'PWM2', 'Gnd'])
+        self.assertEqual([p['schematic_net'] for p in motor], ['N$19', 'N$17', 'N$21', 'GND'])
+        for pin, target in zip(motor[:3], ['D4', 'D3', 'D9']):
+            self.assertIn(target, pin['fact'])
+            self.assertIsNone(pin['parameters'][0]['value'])
+        self.assertEqual(motor[0]['capabilities'], ['DO-DIRECTION-LOGIC'])
+
     def test_discovery_cannot_claim_missing_pin_index(self):
         discovery = catalog.load(catalog.ROOT / 'data/discovery.json')
         catalog.validate_discovery(discovery, self.records)

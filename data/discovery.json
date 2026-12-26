@@ -84,8 +84,8 @@
       "id": "autosteer-pcb-v2",
       "title": "Original AutoSteer PCB v2 archive",
       "kind": "controller",
-      "review_status": "discovered-unreviewed",
-      "indexed_record_id": null,
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-diyautosteer-archive-20190530",
       "source": {
         "repository": "AgOpenGPS-Official/Boards",
         "commit": "c8a3da731059fe27af254af68d6dc0db7dc03939",
@@ -188,8 +188,8 @@
       "id": "relay-driver5",
       "title": "RelayDriver5",
       "kind": "relay-interface",
-      "review_status": "discovered-unreviewed",
-      "indexed_record_id": null,
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-relaydriver5-source-relaydriver1",
       "source": {
         "repository": "AgOpenGPS-Official/Rate_Control",
         "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
@@ -201,8 +201,8 @@
       "id": "switchbox2",
       "title": "SwitchBox2",
       "kind": "switch-interface",
-      "review_status": "discovered-unreviewed",
-      "indexed_record_id": null,
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-switchbox2-source-20211126",
       "source": {
         "repository": "AgOpenGPS-Official/Rate_Control",
         "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
@@ -214,8 +214,8 @@
       "id": "switchbox3",
       "title": "SwitchBox3",
       "kind": "switch-interface",
-      "review_status": "discovered-unreviewed",
-      "indexed_record_id": null,
+      "review_status": "indexed-partial",
+      "indexed_record_id": "agopengps-switchbox3-source",
       "source": {
         "repository": "AgOpenGPS-Official/Rate_Control",
         "commit": "4c3933daf50ff783478453acdddedc1778007b5d",
