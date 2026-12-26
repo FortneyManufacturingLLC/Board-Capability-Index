@@ -376,11 +376,17 @@
         ),
       );
       if (board) {
-        for (const connector of boardConnectors(record))
+        const orientations = new Map();
+        for (const connector of boardConnectors(record)) {
+          const labels = orientations.get(connector.orientation.evidence) || [];
+          labels.push(`${connector.id} · ${connector.type}`);
+          orientations.set(connector.orientation.evidence, labels);
+        }
+        for (const [evidence, labels] of orientations)
           detail.append(
             node(
               "p",
-              `${connector.id} · ${connector.type} · Viewing orientation · ${connector.orientation.evidence}`,
+              `${labels.join(" / ")} · Viewing orientation · ${evidence}`,
               "meta",
             ),
           );
