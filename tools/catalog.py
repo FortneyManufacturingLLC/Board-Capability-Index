@@ -8,6 +8,7 @@ import importlib.util
 import json
 import math
 import subprocess
+import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
 from urllib.parse import urlparse
@@ -175,10 +176,29 @@ def render_pinouts(records, registry, standards):
                     capabilities.append(dict(id=alias, label=definition['label'], short_label=definition['label'], category=definition['category'], rating=' / '.join(values) or 'limits unknown', color=colors[definition['category']], srs=source, requirements=[]))
                 pins.append(dict(number=str(pin['pin']), name=pin['label'], capabilities=aliases))
             connectors.append(dict(id=connector['id'], label=connector['type'], columns=2, pins=pins))
-        manifest = dict(title=board['title'], subtitle='Source-reviewed allocation. Electrical qualification and connector viewing face remain open.', views=['ordered'], connectors=connectors)
         statuses = {c['id']: dict(status='documented', requirements=[], missing=[], waived=[]) for c in capabilities}
-        view, config = renderer.resolve_views(manifest)[0]
-        svg = renderer.render_view_svg(view, config, capabilities, manifest, statuses, True, include_key=False)
+        diagrams = []
+        for connector in connectors:
+            manifest = dict(title=f'{board["title"]} — {connector["id"]}', subtitle='Source-reviewed allocation. Electrical qualification and connector viewing face remain open.', views=['ordered'], connectors=[connector])
+            view, config = renderer.resolve_views(manifest)[0]
+            diagrams.append(renderer.render_view_svg(view, config, capabilities, manifest, statuses, True, include_key=False))
+        svg = diagrams[0]
+        if len(diagrams) > 1:
+            namespace = 'http://www.w3.org/2000/svg'
+            ET.register_namespace('', namespace)
+            canvas = ET.Element(f'{{{namespace}}}svg')
+            ET.SubElement(canvas, f'{{{namespace}}}title').text = board['title']
+            top = 0.0
+            for diagram in diagrams:
+                child = ET.fromstring(diagram)
+                child.set('y', str(top))
+                canvas.append(child)
+                top += float(child.attrib['height'])
+            width = canvas[-1].attrib['width']
+            canvas.set('width', width)
+            canvas.set('height', str(top))
+            canvas.set('viewBox', f'0 0 {width} {top}')
+            svg = ET.tostring(canvas, encoding='unicode') + '\n'
         outputs[f'pinouts/{board["id"]}.svg'] = svg
     return outputs
 

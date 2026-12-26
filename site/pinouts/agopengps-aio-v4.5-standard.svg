@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1511" viewBox="0 0 1800 1511" role="img" aria-label="AgOpenGPS AIO v4.5 Standard">
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1511" viewBox="0 0 1800 1511" role="img" aria-label="AgOpenGPS AIO v4.5 Standard — J2">
 <style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
 <rect width="1800" height="1511" fill="#f8fafc"/>
-<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">AgOpenGPS AIO v4.5 Standard</text>
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">AgOpenGPS AIO v4.5 Standard — J2</text>
 <text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
 <text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
 <text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
