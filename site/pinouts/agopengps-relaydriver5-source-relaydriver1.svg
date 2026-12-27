@@ -1,0 +1,418 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="2095.0" viewBox="0 0 1800 2095.0"><title>RelayDriver5 collection — RelayDriver1 source schematic</title><svg width="1800" height="451" viewBox="0 0 1800 451" role="img" aria-label="RelayDriver5 collection — RelayDriver1 source schematic — J1" y="0.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="451" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">RelayDriver5 collection — RelayDriver1 source schematic — J1</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-2</text>
+<g>
+<title>Pin 1 - GND (J1)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">GND</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 1 - GND (J1) | PS-RETURN@J1.1 - Common power return | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="247.0" width="135.8" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="119.9" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Common power return</text>
+<text x="119.9" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 2 - 3V3 (J1)</title>
+<rect x="36.0" y="309.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="333.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="80.0" y="338.0" font-size="13.2" font-weight="700" fill="#243b53">3V3</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 2 - 3V3 (J1) | PS-POWER-IN@J1.2 - Power input | class: power | rating: 3.3 V nominal_input | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="353.0" width="118.7" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="111.3" y="368.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Power input</text>
+<text x="111.3" y="382.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">3.3 V nominal_input</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 3-4</text>
+<g>
+<title>Pin 3 - SDA (J1)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">3</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">SDA</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 3 - SDA (J1) | IO-LOGIC@J1.3 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="247.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 4 - SCL (J1)</title>
+<rect x="910.0" y="309.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="333.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">4</text>
+<text x="954.0" y="338.0" font-size="13.2" font-weight="700" fill="#243b53">SCL</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 4 - SCL (J1) | IO-LOGIC@J1.4 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="353.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="368.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="382.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg><svg width="1800" height="1299" viewBox="0 0 1800 1299" role="img" aria-label="RelayDriver5 collection — RelayDriver1 source schematic — J2" y="451.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="1299" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">RelayDriver5 collection — RelayDriver1 source schematic — J2</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-10</text>
+<g>
+<title>Pin 1 - GND (J2)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">GND</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 1 - GND (J2) | PS-RETURN@J2.1 - Common power return | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="247.0" width="135.8" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="119.9" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Common power return</text>
+<text x="119.9" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 2 - GND (J2)</title>
+<rect x="36.0" y="309.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="333.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="338.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="80.0" y="338.0" font-size="13.2" font-weight="700" fill="#243b53">GND</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 2 - GND (J2) | PS-RETURN@J2.2 - Common power return | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="353.0" width="135.8" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="119.9" y="368.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Common power return</text>
+<text x="119.9" y="382.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 3 - IO0_7 (J2)</title>
+<rect x="36.0" y="415.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="439.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="444.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">3</text>
+<text x="80.0" y="444.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_7</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 3 - IO0_7 (J2) | IO-LOGIC@J2.3 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="459.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="474.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="488.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 4 - IO0_6 (J2)</title>
+<rect x="36.0" y="521.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="545.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="550.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">4</text>
+<text x="80.0" y="550.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_6</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 4 - IO0_6 (J2) | IO-LOGIC@J2.4 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="565.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="580.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="594.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 5 - IO0_5 (J2)</title>
+<rect x="36.0" y="627.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="651.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="656.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">5</text>
+<text x="80.0" y="656.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_5</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 5 - IO0_5 (J2) | IO-LOGIC@J2.5 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="671.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="686.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="700.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 6 - IO0_4 (J2)</title>
+<rect x="36.0" y="733.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="757.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="762.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">6</text>
+<text x="80.0" y="762.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_4</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 6 - IO0_4 (J2) | IO-LOGIC@J2.6 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="777.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="792.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="806.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 7 - IO0_3 (J2)</title>
+<rect x="36.0" y="839.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="863.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="868.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">7</text>
+<text x="80.0" y="868.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_3</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 7 - IO0_3 (J2) | IO-LOGIC@J2.7 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="883.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="898.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="912.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 8 - IO0_2 (J2)</title>
+<rect x="36.0" y="945.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="969.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="974.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">8</text>
+<text x="80.0" y="974.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_2</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 8 - IO0_2 (J2) | IO-LOGIC@J2.8 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="989.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="1004.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="1018.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 9 - IO0_1 (J2)</title>
+<rect x="36.0" y="1051.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="1075.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="1080.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">9</text>
+<text x="80.0" y="1080.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_1</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 9 - IO0_1 (J2) | IO-LOGIC@J2.9 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="1095.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="1110.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="1124.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 10 - IO0_0 (J2)</title>
+<rect x="36.0" y="1157.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="1181.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="1186.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">10</text>
+<text x="80.0" y="1186.0" font-size="13.2" font-weight="700" fill="#243b53">IO0_0</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 10 - IO0_0 (J2) | IO-LOGIC@J2.10 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="1201.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="147.8" y="1216.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="147.8" y="1230.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 11-20</text>
+<g>
+<title>Pin 11 - IO1_0 (J2)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">11</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_0</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 11 - IO1_0 (J2) | IO-LOGIC@J2.11 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="247.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 12 - IO1_1 (J2)</title>
+<rect x="910.0" y="309.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="333.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="338.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">12</text>
+<text x="954.0" y="338.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_1</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 12 - IO1_1 (J2) | IO-LOGIC@J2.12 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="353.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="368.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="382.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 13 - IO1_2 (J2)</title>
+<rect x="910.0" y="415.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="439.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="444.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">13</text>
+<text x="954.0" y="444.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_2</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 13 - IO1_2 (J2) | IO-LOGIC@J2.13 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="459.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="474.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="488.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 14 - IO1_3 (J2)</title>
+<rect x="910.0" y="521.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="545.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="550.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">14</text>
+<text x="954.0" y="550.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_3</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 14 - IO1_3 (J2) | IO-LOGIC@J2.14 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="565.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="580.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="594.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 15 - IO1_4 (J2)</title>
+<rect x="910.0" y="627.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="651.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="656.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">15</text>
+<text x="954.0" y="656.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_4</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 15 - IO1_4 (J2) | IO-LOGIC@J2.15 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="671.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="686.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="700.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 16 - IO1_5 (J2)</title>
+<rect x="910.0" y="733.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="757.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="762.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">16</text>
+<text x="954.0" y="762.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_5</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 16 - IO1_5 (J2) | IO-LOGIC@J2.16 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="777.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="792.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="806.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 17 - IO1_6 (J2)</title>
+<rect x="910.0" y="839.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="863.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="868.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">17</text>
+<text x="954.0" y="868.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_6</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 17 - IO1_6 (J2) | IO-LOGIC@J2.17 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="883.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="898.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="912.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 18 - IO1_7 (J2)</title>
+<rect x="910.0" y="945.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="969.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="974.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">18</text>
+<text x="954.0" y="974.0" font-size="13.2" font-weight="700" fill="#243b53">IO1_7</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 18 - IO1_7 (J2) | IO-LOGIC@J2.18 - Configurable logic-level I/O | class: communications | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="989.0" width="191.6" height="40.0" rx="5" fill="#e2eaf2" stroke="#497cad" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1021.8" y="1004.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Configurable logic-level I/O</text>
+<text x="1021.8" y="1018.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 19 - 5V (J2)</title>
+<rect x="910.0" y="1051.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="1075.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="1080.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">19</text>
+<text x="954.0" y="1080.0" font-size="13.2" font-weight="700" fill="#243b53">5V</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 19 - 5V (J2) | PS-SUPPLY-RAIL@J2.19 - Supply rail connection | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="1095.0" width="154.4" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1003.2" y="1110.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Supply rail connection</text>
+<text x="1003.2" y="1124.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<g>
+<title>Pin 20 - 5V (J2)</title>
+<rect x="910.0" y="1157.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="1181.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="1186.0" text-anchor="middle" font-size="11.5" font-weight="700" fill="#102a43">20</text>
+<text x="954.0" y="1186.0" font-size="13.2" font-weight="700" fill="#243b53">5V</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 20 - 5V (J2) | PS-SUPPLY-RAIL@J2.20 - Supply rail connection | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="1201.0" width="154.4" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1003.2" y="1216.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Supply rail connection</text>
+<text x="1003.2" y="1230.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg><svg width="1800" height="345" viewBox="0 0 1800 345" role="img" aria-label="RelayDriver5 collection — RelayDriver1 source schematic — J3" y="1750.0">
+<style>text { font-family: 'Segoe UI', Arial, sans-serif; } .cap-group { cursor: pointer; } .cap-group:hover, .cap-group:focus { filter: brightness(1.03) drop-shadow(0 3px 6px rgba(16,42,67,.22)); outline: none; }</style>
+<rect width="1800" height="345" fill="#f8fafc" />
+<text x="36" y="56" font-size="30" font-weight="700" fill="#102a43">RelayDriver5 collection — RelayDriver1 source schematic — J3</text>
+<text x="36" y="88.0" font-size="14" fill="#486581">Source-reviewed allocation. Electrical qualification and connector viewing face remain open.</text>
+<text x="36" y="133.0" font-size="19" font-weight="700" fill="#102a43">Pins in numerical order</text>
+<text x="36" y="159.0" font-size="12.2" fill="#486581">Sequential pin order, left-to-right then top-to-bottom. Each capability has its own box.</text>
+<text x="36.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 1-1</text>
+<g>
+<title>Pin 1 - GND (J3)</title>
+<rect x="36.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="60.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="60.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">1</text>
+<text x="80.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">GND</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 1 - GND (J3) | PS-RETURN@J3.1 - Common power return | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="52.0" y="247.0" width="135.8" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="119.9" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Common power return</text>
+<text x="119.9" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+<text x="910.0" y="191.0" font-size="14" font-weight="700" fill="#486581">Pins 2-2</text>
+<g>
+<title>Pin 2 - 5V (J3)</title>
+<rect x="910.0" y="203.0" width="854.0" height="96.0" rx="10" fill="#ffffff" stroke="#bcccdc" stroke-width="1.4" />
+<circle cx="934.0" cy="227.0" r="13" fill="#f1f5f9" stroke="#9fb3c8" stroke-width="1.2" />
+<text x="934.0" y="232.0" text-anchor="middle" font-size="12.5" font-weight="700" fill="#102a43">2</text>
+<text x="954.0" y="232.0" font-size="13.2" font-weight="700" fill="#243b53">5V</text>
+<a href="https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf" target="_blank">
+<g>
+<title>Pin 2 - 5V (J3) | PS-SUPPLY-RAIL@J3.2 - Supply rail connection | class: power | rating: limits unknown | status: documented | https://github.com/AgOpenGPS-Official/Rate_Control/blob/4c3933daf50ff783478453acdddedc1778007b5d/RelayDriver5/schematic.pdf</title>
+<rect x="926.0" y="247.0" width="154.4" height="40.0" rx="5" fill="#e3eaf0" stroke="#527ca1" stroke-width="1.6" stroke-dasharray="4 3" />
+<text x="1003.2" y="262.5" text-anchor="middle" font-size="10.6" font-weight="600" fill="#102a43">Supply rail connection</text>
+<text x="1003.2" y="276.5" text-anchor="middle" font-size="8.9" fill="#102a43" opacity="0.86">limits unknown</text>
+</g>
+</a>
+</g>
+</svg></svg>
